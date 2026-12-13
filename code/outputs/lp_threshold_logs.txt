@@ -1,0 +1,26 @@
+Saved logs of the floating-point linear-programming searches quoted in Section 5 (p = 6).
+The search programs (a cutting-plane linear program over agent types, scipy HiGHS) are not published;
+these values are floating-point estimates only, and no statement of the text rests on them.
+Lines are copied unchanged from the logs; q_thr is the bisection bracket of the threshold.
+
+== geometric families, all agent types: goods 0, +-rho^j (j <= J); n = number of goods
+p=6.0 rho=0.6 J=9 lm=1.0 n=21 q_thr in [1.15324,1.15324] pairwise=1.20000 (137s)
+p=6.0 rho=0.5 J=7 lm=1.0 n=17 q_thr in [1.15498,1.15504] pairwise=1.20000 (58s)
+
+== geometric families, agent types restricted to those that bind (heuristic)
+p=6.0 rho=0.85 J=40 n=83 restricted q_thr in [1.14927,1.14928]  q_c=1.14590 pairwise=1.20000 (7s)
+p=6.0 rho=0.9 J=60 n=123 restricted q_thr in [1.14821,1.14822]  q_c=1.14590 pairwise=1.20000 (29s)
+p=6.0 rho=0.93 J=90 n=183 restricted q_thr in [1.14752,1.14753]  q_c=1.14590 pairwise=1.20000 (115s)
+
+== uniform grids: goods at positions j/N (j = 0, ..., N) and the special good at ys; n = N + 2 goods
+p=6.0 N=16 ys=0.35 W=1 q_thr in [1.16836,1.16855] (85s)
+p=6.0 N=32 ys=0.3 W=1 q_thr in [1.16250,1.16270] (359s)
+p=6.0 N=32 ys=0.4 W=1 q_thr in [1.16172,1.16191] (387s)
+
+== search for the 19-good example: 23 goods 0, +-(1/2)^j (j = 0, ..., 10); 37 agent types on 19 of them;
+   exact determinant of the realized configuration with eps = 10^-7 and 10^-10 (masses as found by the search)
+p=6.0 q=1.156 rho=0.5 J=10 n=23: margin -2.5488e-03
+types 37 goods used 19
+  step -0.05: EXACT det Khat (eps=1/10000000) = 7.061274e-02
+  step -0.05: EXACT det Khat (eps=1/10000000000) = -6.512626e-02
+VERIFIED: bounds (6.0, 1.156 x 18) with n=19 goods admit an equilibrium configuration with det Khat < 0

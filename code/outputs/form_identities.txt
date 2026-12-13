@@ -1,0 +1,9 @@
+formula (F), home good 0 : difference 0
+formula (F), home good 1 : difference 0
+formula (F), home good 2 : difference 0
+formula (F), home good 3 : difference 0
+interpolation identity, home good 0 : True
+interpolation identity, home good 1 : True
+interpolation identity, home good 2 : True
+interpolation identity, home good 3 : True
+ALL SYMBOLIC IDENTITIES HOLD

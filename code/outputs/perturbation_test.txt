@@ -1,0 +1,6 @@
+stored certificate: True
+one coordinate of x moved by 0.05: False
+p raised to 7: False
+q raised to 1.25: False
+eps set to 10: False
+CONTROLS BEHAVE AS EXPECTED

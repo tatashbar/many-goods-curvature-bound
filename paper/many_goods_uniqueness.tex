@@ -1,0 +1,623 @@
+\documentclass[11pt]{article}
+% many_goods_uniqueness.tex -- "Uniqueness of Equilibrium with Many Goods and One Highly Curved Good".
+% One flat file; pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Uniqueness of Equilibrium with Many Goods and One Highly Curved Good},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\prog}[1]{\path{#1}}
+
+\title{Uniqueness of Equilibrium with Many Goods and One Highly Curved Good\\[0.6ex] \large An Explicit Curvature Bound from Bregman Divergences}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 13 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent In a pure-exchange economy with additively separable utilities, suppose that the relative risk aversion (RRA) of every component for one good is at most $p>2$, and for every other good at most $q$. With two or three goods, every economy has a unique equilibrium exactly when $1/p+1/q\ge1$, but with four or more goods this pairwise condition is no longer sufficient. We give a bound that works for every number of goods and agents: if
+\[
+\frac1p+\frac1q-1\;\ge\;\Big(\frac1q-\frac1p\Big)(q-1)^{\frac{p}{p-2}},
+\]
+with $1\le q\le p/(p-1)$, then every equilibrium is regular with index $+1$, so the equilibrium is unique (at $p=2$ the bound is $q\le2$). Equivalently, $q\le1+e^{-(p-2)v}$, where $v$ is the unique positive solution of $\cosh((p-1)v)=(p-1)\cosh v$; for example $q\le3-\sqrt3\approx1.268$ when $p=4$ and $q\le(9-3\sqrt5)/2\approx1.146$ when $p=6$. The bound joins the two known endpoints, the uniform bound $2$ (at $p=2$) and one unrestricted good with all others at RRA at most $1$ (as $p\to\infty$); it lies inside the pairwise frontier (at $p=6$ it is $4.5$ percent below $6/5$), and in the limit it allows half of the pairwise excess curvature. The proof is a direction-dependent certificate for the Jacobian built from a convex potential: the weighting is the gradient of $\Phi(x)=|x|^{p'}/p'$ with $p'=p/(p-1)$, and the argument reduces to one inequality between the two Bregman divergences $D_\Phi(a,b)$ and $D_\Phi(b,a)$, whose best constant is the symmetry coefficient of $\Phi$ known from optimization (Bauschke, Bolte and Teboulle, 2017; Nilsson and Giselsson, 2025). The bound is also sharp in the limit: for every larger $q$, some economy with finitely many goods and these bounds has at least three equilibria, so the largest common bound that guarantees uniqueness with $n$ goods is nonincreasing in $n$ and converges to the bound. The sharpness proof is a duality argument. Sign-reversing configurations are built from two kinds of extreme agents; the dual of that linear system is a discrete Bregman certificate; and a compactness and scaling-fixed-point argument shows that with unlimited goods every certificate yields a power certificate, whose exponent the special good bounds by $p'$. Examples checked in exact rational arithmetic, such as $19$ goods with bounds $(6,1.156,\dots,1.156)$, illustrate how fast the frontier falls. Three appendices treat four goods; computer-assisted proofs in exact rational arithmetic give lower bounds on the four-good frontier at $p=3$ and $p=6$ that, with the companion paper's upper bounds, determine it there to within $1.1\times10^{-4}$ and $1.1\times10^{-5}$.
+\end{abstract}
+
+\noindent\textbf{JEL:} C62, D51, D50. \quad \textbf{Keywords:} uniqueness of equilibrium, relative risk aversion, separable utility, Bregman divergence, symmetry coefficient, logarithmic norm, many goods.
+
+\section{Introduction}
+How much curvature can each good carry before a pure-exchange economy can have several equilibria? For additively separable utilities, relative risk aversion (RRA) at most $1$ gives gross substitutes and uniqueness (Arrow and Hurwicz, 1958; Arrow, Block and Hurwicz, 1959; for separable utilities Dana, 1993, and Hens and Loeffler, 1995). RRA at most $2$ on every good also gives uniqueness, for any number of goods and agents, with every equilibrium regular of index $+1$ (Atashbar, 2026); for CES utilities with RRA in $(1,2]$, Codenotti, McCune, Penumatcha and Varadarajan (2005) had shown earlier that the set of equilibria is connected. Constant RRA above $2$ on two goods already allows three equilibria (Gjerstad, 1996; Toda and Walsh, 2017).
+
+A companion paper (Atashbar, 2026) studies good-specific bounds. Let $R_g$ bound the RRA of every agent's component for good $g$. With two goods, every economy has a unique equilibrium if and only if $1/R_1+1/R_2\ge1$ (its Theorems~4 and~5 and Corollary~6), and with three goods the same pairwise condition, imposed on every pair, is again necessary and sufficient (its Proposition~10 and Theorem~12). The pairwise condition says that one good, call it $s$, may have curvature $p>2$, as long as every other good has curvature at most $p/(p-1)$. Its two endpoints are sufficient for any number of goods: $p=2$ (the uniform bound, its Theorem~8) and $p=\infty$ with all other goods at most $1$ (its Theorem~11). But with four goods the pairwise condition fails in between: an economy with bounds $(6,1.195,1.195,1.195)$ has an equilibrium of index $-1$ (its Proposition~13). The companion paper leaves open what the right bound is with many goods.
+
+This paper answers that question in the limit of many goods. Theorem~\ref{thm:many} shows that if good $s$ has RRA at most $p\ge2$ and every other good has RRA at most $q_\infty(p)$, where, for $p>2$, $q_\infty(p)$ is the unique solution in $[1,p/(p-1)]$ of
+\begin{equation}\label{eq:frontier}
+\frac1p+\frac1{q_\infty}-1=\Big(\frac1{q_\infty}-\frac1p\Big)(q_\infty-1)^{\frac p{p-2}},
+\end{equation}
+and $q_\infty(2)=2$, then every equilibrium is regular with index $+1$, for every number of goods and agents. For $q$ in $[1,p/(p-1)]$ the inequality $1/p+1/q-1\ge(1/q-1/p)(q-1)^{p/(p-2)}$ holds exactly when $q\le q_\infty(p)$, by Lemma~\ref{lem:kappa}. Table~\ref{tab:values} lists values. The curve $q_\infty$ runs from $q_\infty(2)=2$ to $q_\infty(\infty)=1$, so it connects the two known endpoints, and $(p-1)(q_\infty(p)-1)\to1/2$ as $p\to\infty$: far out, the many-goods bound allows half of the excess curvature that the pairwise condition allows. Theorem~\ref{thm:limit} shows that the bound cannot be improved once the number of goods is unrestricted: for every $q>q_\infty(p)$ some finite economy has an equilibrium of index $-1$, so the frontier $q_n(p)$ of Section~\ref{sec:sharp} is nonincreasing in $n$ and converges to $q_\infty(p)$, and so does the companion paper's uniqueness frontier (Proposition~\ref{prop:qstar}). Section~\ref{sec:sharp} gives examples for moderate $n$, checked in exact rational arithmetic. The sharpness proof dualizes the construction of sign-reversing configurations: the dual of the linear system that assembles them from extreme agents is exactly a discrete version of our Bregman certificate, and a fixed-point argument for the scaling group of the real line shows that only power certificates survive in the limit. Three appendices add results for four goods: exact examples, and numerical estimates, of how much curvature a fourth good can carry when the other three sit near the three-good frontier (Appendix~A); a computer-assisted proof of uniqueness within one percent of the pairwise frontier for $2<p\le3.7564$ (Appendix~B); and computer-assisted lower bounds on the four-good frontier at $p=3$ and $p=6$ that, with the companion paper's upper bounds, determine it to within $1.1\times10^{-4}$ and $1.1\times10^{-5}$ (Appendix~C).
+
+The method is as follows. The companion paper's three-good proof uses a separating certificate, a weighting $z(y)$ of the Jacobian's quadratic form that depends on the direction $y$, found by linear programming and verified case by case. Here the weighting is the gradient of a convex function, $z=\varphi(y-y_s)$ with $\varphi=\Phi'$, and the correction term is $-\Phi(y-y_s)$. With this choice every agent's contribution can be written through Bregman divergences of $\Phi$, and the condition for the certificate to work collapses to one inequality per good (Theorem~\ref{thm:breg}): for every position $a$,
+\[
+(R_g-1)\,D_\Phi(x_g,a)\le D_\Phi(a,x_g).
+\]
+With $\Phi(x)=x^2/2$ the divergence is symmetric and the condition is $R_g\le2$, the uniform bound. With $\Phi(x)=|x|$ (the limit $p\to\infty$) it formally corresponds to the one-unrestricted-good theorem (Remark~\ref{rem:quad}). With $\Phi(x)=|x|^{p'}/p'$, the special good at the origin passes the test with equality when $R_s=p$, for every $a$, and the other goods pass it exactly when $q-1$ is at most the smallest ratio $D_\Phi(a,b)/D_\Phi(b,a)$, the symmetry coefficient of $\Phi$ in the sense of Bauschke, Bolte and Teboulle (2017); for power functions it was computed by Nilsson and Giselsson (2025), and Lemma~\ref{lem:kappa} gives it in a short form. Up to a positive factor, the weighting $\varphi$ is the duality map of the $\ell_{p'}$ norm, so the certificate is a bound on a logarithmic norm of the price-scaled reduced Jacobian $-\hat K$ (Remark~\ref{rem:lognorm}).
+
+\paragraph{Relation to earlier work.} The constant $\kappa(p)=q_\infty(p)-1$ is the symmetry coefficient of Bauschke, Bolte and Teboulle (2017); Nilsson and Giselsson (2025) give its values in radicals at $p=3,4,6,8,10$ (the value at $p=4$ was known earlier, as they record) and its behavior $\kappa(p)\sim1/(2p)$, and logarithmic norms are a standard tool of numerical analysis (see Söderlind, 2006). Bregman divergences and convex potentials appear in the analysis of t\^atonnement dynamics in Fisher markets (Cheung, Cole and Devanur, 2020). What this paper adds is the use of the symmetry coefficient for the index of every equilibrium of an exchange economy, through an agent-by-agent certificate; the form $\cosh(Pv)=P\cosh v$ of the equation for $\kappa$ and the equivalent condition~\eqref{eq:frontier}; the proof that the resulting bound is the limit of the frontier as the number of goods grows; and the four-good results of the appendices. Section~2 recalls the model, Section~3 proves the certificate, Section~4 gives the many-goods bound, Section~5 the examples, Section~6 the limit theorem and Section~7 a discussion.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccc}
+\toprule
+$p$ & $2.5$ & $3$ & $4$ & $5$ & $6$ & $8$ & $10$ & $20$ & $\infty$\\
+\midrule
+pairwise $p/(p-1)$ & $5/3$ & $3/2$ & $4/3$ & $5/4$ & $6/5$ & $8/7$ & $10/9$ & $20/19$ & $1$\\
+four goods (upper bound) & & $1.49591$ & $1.32662$ & & $1.19150$ & & & & \\
+many goods, $q_\infty(p)$ & $1.6148$ & $1.4354$ & $1.2679$ & $1.1901$ & $1.1458$ & $1.0981$ & $1.0732$ & $1.0313$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{Bounds on the other goods' RRA, given bound $p$ on one good. The four-good row gives upper bounds on the four-good frontier, certified in exact rational arithmetic in the companion paper by economies with an equilibrium of index $-1$ (its Section~6 and Appendix~C: $q^*(p,n)<1.4959074$, $1.3266116$ and $1.1914903$ for $n\ge4$), rounded up; at $p=3$ and $p=6$ Appendix~C proves lower bounds $1.4958$ and $1.19148$, so the frontier is known there to within $1.1\times10^{-4}$ and $1.1\times10^{-5}$; at $p=4$ the only lower bound proved is $q_\infty(4)$ of Theorem~\ref{thm:many}. The last row is Theorem~\ref{thm:many}, valid for any number of goods; its values are $1+\kappa(p)$, with $\kappa(p)$ the symmetry coefficient of Section~4, rounded down. $q_\infty(4)=3-\sqrt3$ and $q_\infty(6)=(9-3\sqrt5)/2$.}\label{tab:values}
+\end{table}
+
+\section{Model and the flow form of the Jacobian}
+We use the setting and notation of the companion paper, which we recall briefly. There are goods $g=1,\dots,n$, prices $\pi\in\mathbb R^n_{++}$ (the letter $p$ is reserved for a curvature bound) and agents $i=1,\dots,I$.
+
+\begin{assumption}\label{A1}
+Agent $i$ has utility $U_i(x)=\sum_gu_{ig}(x_g)$, where each $u_{ig}$ is $C^2$ on $(0,\infty)$ with $u_{ig}'>0$, $u_{ig}''<0$ and $u_{ig}'(0^+)=\infty$. Endowments satisfy $\omega_i\in\mathbb R^n_+\setminus\{0\}$ and $\sum_i\omega_i\gg0$.
+\end{assumption}
+
+Let $r_{ig}(x)=-xu_{ig}''(x)/u_{ig}'(x)$ be the RRA of component $u_{ig}$. At prices $\pi$ and demands $x_i$, let $e_{ig}=\pi_gx_{ig}$, $a_{ig}=e_{ig}/r_{ig}(x_{ig})$, $A_i=\sum_ga_{ig}$, $T_{ig}=\pi_g(x_{ig}-\omega_{ig})$, $w_i=a_i/A_i$ (a point in the open simplex) and $\theta_i$ the vector of endowment value shares of agent $i$. The companion paper shows (its Lemma~3 and the flow form in its Section~6) that $\mathrm{diag}(\pi)\,Dz(\pi)\,\mathrm{diag}(\pi)=-K$ with
+\begin{equation}\label{eq:flow}
+\begin{gathered}
+K=\sum_iK_i,\qquad K_i=A_i\big[\mathrm{diag}(w_i)-w_iu_i^\top\big],\qquad T_i=A_i(w_i-u_i),\\
+u_i=w_i\circ(\one-r_i)+\Big(\sum_mr_{im}w_{im}\Big)\theta_i,
+\end{gathered}
+\end{equation}
+that $K\one=0$ and $\one^\top K=\sum_iT_i^\top$, which vanishes at an equilibrium, and that the index of an equilibrium is $\operatorname{sgn}\det\hat K$, where $\hat K$ deletes the row and column of a numeraire. The normalized equilibrium set is compact, and if every equilibrium is regular, the set is finite and the indices sum to $+1$ (the companion paper's Lemma~1; Dierker, 1972; Varian, 1975); in particular, if every equilibrium is regular, there is at least one.
+
+For vectors $y,z,c\in\mathbb R^n$ put $F_i=z^\top K_iy+c\cdot T_i$. At an equilibrium $\sum_iT_i=0$, so $\sum_iF_i=z^\top Ky$ for every $c$. For an agent endowed with good $k$ only ($\theta_i=\delta_k$), a direct computation from~\eqref{eq:flow} gives, with $\bar z=z\cdot w_i$,
+\begin{equation}\label{eq:F}
+\frac{F_i}{A_i}=\mathrm{Cov}_{w_i}(z,y)-\sum_{m\neq k}r_{im}w_{im}\big[\bar z\,(y_k-y_m)+c_k-c_m\big],
+\end{equation}
+where $\mathrm{Cov}_w(z,y)=\sum_gw_gz_gy_g-(w\cdot z)(w\cdot y)$. (The RRA of the endowed good cancels from $u_{ik}$.) For general $\theta_i$, $F_i$ is affine in $\theta_i$ at fixed $(A_i,w_i,r_i)$, so $F_i=\sum_k\theta_{ik}F_i^{(k)}$, where $F_i^{(k)}$ is~\eqref{eq:F} with home good $k$. Formula~\eqref{eq:F} and the equality of~\eqref{eq:flow} with the companion paper's Lemma~3 are also checked symbolically by \prog{bregman_bound/bregman_identities.py}.
+
+We call any data $(A_i>0,\ w_i$ in the open simplex, $r_i>0$, $\theta_i$ in the simplex$)$ with $\sum_iT_i=0$ and every good owned by some agent an \emph{equilibrium configuration}. Every equilibrium of an economy satisfying Assumption~\ref{A1} yields one, and the arguments below use only this data.
+
+\section{A Bregman-divergence certificate}
+Let $\Phi:\mathbb R\to\mathbb R$ be convex and $C^1$, with derivative $\varphi=\Phi'$ a strictly increasing bijection of $\mathbb R$. Its Bregman divergence (Bregman, 1967) is
+\[
+D(a,b)=\Phi(a)-\Phi(b)-\varphi(b)(a-b)\ \ge0,
+\]
+with equality only at $a=b$. We use the identity
+\begin{equation}\label{eq:sym}
+D(a,b)+D(b,a)=(a-b)\big(\varphi(a)-\varphi(b)\big).
+\end{equation}
+
+\begin{theorem}[Bregman certificate]\label{thm:breg}
+Let $\Phi$ be as above, and let $R_g\ge1$ (replace a smaller bound by $1$) bound $r_{ig}$ for all agents, for each good $g$. Suppose that for every nonconstant $y\in\mathbb R^n$ there are $\lambda\neq0$ and $\mu\in\mathbb R$ such that the positions $\xi=\lambda y+\mu\one$ satisfy, for every good $g$,
+\begin{equation}\label{eq:star}
+(R_g-1)\,D(\xi_g,a)\le D(a,\xi_g)\qquad\text{for all }a\in\mathbb R .
+\end{equation}
+Then every equilibrium configuration has $\det\hat K\neq0$.
+\end{theorem}
+
+Condition~\eqref{eq:star} holds trivially for a good with $R_g=1$, whatever its position.
+
+\begin{proof}
+Fix an equilibrium configuration and suppose $\det\hat K=0$. Then some $\hat y\neq0$ has $\hat K\hat y=0$, and since $\one^\top K=0$ at equilibrium, the vector $y=(0,\hat y)$ (numeraire first) satisfies $Ky=0$ and is not constant. Take $\lambda,\mu$ as in the hypothesis and put $x=\lambda y+\mu\one$. Since $K\one=0$, also $Kx=0$, and $x$ is not constant. Let
+\[
+z=\varphi(x),\qquad c=-\Phi(x)\qquad\text{(componentwise)}.
+\]
+Take an agent and a home good $k$, and drop the index $i$. Put $\bar z=w\cdot\varphi(x)$ and $x^*=\varphi^{-1}(\bar z)$. By~\eqref{eq:F} with $y$ replaced by $x$,
+\[
+\frac{F^{(k)}}A=\mathrm{Cov}_w(x,\varphi(x))+\sum_{m\ne k}r_mw_mB_m,\qquad B_m=\Phi(x_k)-\Phi(x_m)-\bar z\,(x_k-x_m).
+\]
+The function $x\mapsto\Phi(x)-\bar zx$ is convex with minimum at $x^*$, so $\Phi(x_k)-\bar zx_k\ge\Phi(x^*)-\bar zx^*$ and
+\[
+B_m\ge-\big[\Phi(x_m)-\Phi(x^*)-\varphi(x^*)(x_m-x^*)\big]=-D(x_m,x^*).
+\]
+Since $0<r_m\le R_m$ and $D\ge0$, condition~\eqref{eq:star} at $\xi_m=x_m$, $a=x^*$, and identity~\eqref{eq:sym} give
+\[
+r_mw_mB_m\ge-R_mw_mD(x_m,x^*)\ge-w_m\big[D(x_m,x^*)+D(x^*,x_m)\big]=-w_m(x_m-x^*)\big(\varphi(x_m)-\bar z\big).
+\]
+Because $\sum_gw_g(\varphi(x_g)-\bar z)=0$, we have $\mathrm{Cov}_w(x,\varphi(x))=\sum_gw_g(x_g-x^*)(\varphi(x_g)-\bar z)$. Adding up,
+\begin{equation}\label{eq:lower}
+\frac{F^{(k)}}A\ \ge\ w_k\,(x_k-x^*)\big(\varphi(x_k)-\varphi(x^*)\big)\ \ge\ 0 .
+\end{equation}
+So $F_i^{(k)}\ge0$ for every agent and every home good $k$, and hence $F_i=\sum_k\theta_{ik}F_i^{(k)}\ge0$.
+
+\emph{Strictness.} Let $k^*$ maximize $x_g$. Since $x$ is not constant and $w_i$ has full support, $\bar z_i=\sum_gw_{ig}\varphi(x_g)<\varphi(x_{k^*})$, so $x^*_i<x_{k^*}$ and the right side of~\eqref{eq:lower} is positive for home good $k^*$. Some agent has $\theta_{ik^*}>0$, and that agent has $F_i\ge\theta_{ik^*}F_i^{(k^*)}>0$. Hence $z^\top Kx=\sum_iF_i>0$, contradicting $Kx=0$.
+\end{proof}
+
+\begin{remark}\label{rem:quad}
+With $\Phi(x)=x^2/2$, $D(a,b)=(a-b)^2/2$ is symmetric, and~\eqref{eq:star} reads $R_g\le2$ at every position. Theorem~\ref{thm:breg} then recovers the nonsingularity part of the uniform bound of the companion paper, with $z=y$ and $c=-y^2/2$. Formally, $\Phi(x)=|x|$ (which is not $C^1$, so Theorem~\ref{thm:breg} does not apply as stated) has a divergence that vanishes on each side of $0$, and~\eqref{eq:star} would allow $R_g=\infty$ at position $0$ and require $R_g\le1$ elsewhere: this is the one-unrestricted-good theorem of the companion paper, which has its own direct proof. The power functions below interpolate between these two cases.
+\end{remark}
+
+\section{One highly curved good}
+Fix $p>2$ and put $P=p-1>1$ and $p'=p/(p-1)$, the conjugate exponent. Let
+\[
+\Phi(x)=\frac{|x|^{p'}}{p'},\qquad\varphi(x)=\operatorname{sgn}(x)|x|^{1/P}.
+\]
+$\Phi$ is $C^1$ and strictly convex, $\varphi$ is a strictly increasing bijection of $\mathbb R$, and $D$ is positively homogeneous of degree $p'$ and even: $D(\lambda a,\lambda b)=|\lambda|^{p'}D(a,b)$ for $\lambda\neq0$.
+
+\begin{lemma}[The special good]\label{lem:origin}
+For every $a\neq0$, $D(a,0)=P\,D(0,a)$.
+\end{lemma}
+\begin{proof}
+$D(a,0)=\Phi(a)=|a|^{p'}/p'$, and $D(0,a)=-\Phi(a)+a\varphi(a)=|a|^{p'}(1-1/p')=|a|^{p'}/p$. The ratio is $p/p'=p-1=P$.
+\end{proof}
+So a good at position $0$ satisfies~\eqref{eq:star} for every $a$ if and only if $R-1\le P$, that is, $R\le p$, with equality in~\eqref{eq:star} for every $a$ when $R=p$.
+
+\begin{lemma}[The other goods]\label{lem:kappa}
+Let
+\[
+N(t)=1+p\,t^P+P\,t^{p},\qquad M(t)=P+p\,t+t^{p},\qquad \kappa(p)=\min_{t\ge0}\frac{N(t)}{M(t)} .
+\]
+Then $\inf\{D(a,b)/D(b,a):a\neq b\}=\kappa(p)$. Moreover $\kappa(p)<1/P$, the minimum is attained at a unique $t^*\in(0,1)$, and with $t^*=e^{-2v}$,
+\[
+\cosh(Pv)=P\cosh v,\qquad \kappa(p)=e^{-(P-1)v},
+\]
+equivalently $1-P\kappa=\kappa^{p/(p-2)}(P-\kappa)$. In $[0,P]$, $\kappa(p)$ is the only root of $h(k)=1-Pk-k^{p/(p-2)}(P-k)$, and for $0\le k\le P$, $h(k)\ge0$ if and only if $k\le\kappa(p)$.
+\end{lemma}
+\begin{proof}
+If $b=0$ the ratio is $D(a,0)/D(0,a)=P>\kappa$. Otherwise, by homogeneity and evenness we may take $b=1$. For $a=-t^P$ with $t\ge0$ (that is, $\varphi(a)=-t$), direct computation (with $p\Phi(a)=Pt^p$, $p\Phi(1)=P$, $\varphi(1)=1$ and $p-P=1$) gives
+\[
+p\,D(-t^P,1)=P\,t^{p}-P+p\,(t^P+1)=N(t),\qquad p\,D(1,-t^P)=P-P\,t^{p}+p\,t\,(1+t^P)=M(t).
+\]
+So on the negative side the ratio is $N(t)/M(t)$. For $a=s^P>0$ with $s\neq1$,
+\[
+p\,D(s^P,1)=Ps^p-ps^P+1,\qquad p\,D(1,s^P)=P-ps+s^p,
+\]
+and $D(s^P,1)/D(1,s^P)\ge1/P$ is equivalent to $s\,p\,[1-Ps^{P-1}+(P-1)s^P]\ge0$, which holds by the weighted AM--GM inequality $\tfrac1P\cdot1+\tfrac{P-1}P s^P\ge s^{P-1}$. On the negative side $N(0)/M(0)=1/P$, so the infimum over all pairs is the minimum of $N/M$ on $[0,\infty)$, provided that minimum is below $1/P$; we show this now.
+
+Note $N(t)=t^{p}M(1/t)$, so $N/M$ at $1/t$ is the reciprocal of its value at $t$, and $N(1)/M(1)=1$. At an interior critical point, $N/M=N'/M'$. Here $N'(t)=pP\,t^{P-1}(1+t)$ and $M'(t)=p(1+t^P)$, so $N/M=Pt^{P-1}(1+t)/(1+t^P)$ there, and the condition $N(1+t^P)=Pt^{P-1}(1+t)M$ expands to
+\[
+(1+t^P)^2-P^2t^{P-1}(1+t)^2=0,\qquad\text{that is,}\qquad 1+t^P=P\,t^{(P-1)/2}(1+t).
+\]
+With $t=e^{-2v}$, dividing by $t^{P/2}$ gives $\cosh(Pv)=P\cosh v$. Since $\cosh(Pv)/\cosh v$ increases strictly from $1$ to $\infty$ on $v>0$ when $P>1$, there is exactly one critical point $t^*\in(0,1)$, and there $N/M=Pt^{P-1}(1+t)/(1+t^P)=t^{(P-1)/2}=e^{-(P-1)v}$. The derivative of $N/M$ has the sign of $N'M-NM'$, and as $t\to0^+$ this tends to $-p<0$, because $N'(t)=pP\,t^{P-1}(1+t)\to0$ when $P>1$ while $N(0)=1$ and $M'(0)=p$. So $N/M$ decreases from $1/P$ at $0$, has a single interior critical point in $(0,1)$, and equals $1$ at $t=1$; the critical point is therefore the global minimum on $[0,1]$, and the value there is below $1/P$. On $(1,\infty)$ the values are reciprocals of values on $(0,1)$ that are at most $1$, hence at least $1$. Finally, writing $u=e^v=\kappa^{-1/(P-1)}$ in $u^P+u^{-P}=P(u+u^{-1})$ and multiplying by $\kappa^{P/(P-1)}$ gives $1+\kappa^{2P/(P-1)}=P\kappa+P\kappa^{(P+1)/(P-1)}$, which is $1-P\kappa=\kappa^{p/(p-2)}(P-\kappa)$.
+
+Conversely, put $e=p/(p-2)=(P+1)/(P-1)$ and $h(k)=1-Pk-k^{e}(P-k)$. On $(0,1/P]$, $h'(k)=-P-k^{e-1}\big[e(P-k)-k\big]<-P$, because $e(P-k)\ge e(P-1/P)=(P+1)^2/P>1/P\ge k$; moreover $h(0)=1$, $h(1/P)<0$, and $h<0$ on $(1/P,P]$ because there $1-Pk<0\le k^e(P-k)$. Hence $\kappa(p)$ is the only root of $h$ in $[0,P]$, and for $0\le k\le P$ we have $h(k)\ge0$ if and only if $k\le\kappa(p)$. (The other positive root of $h$ is $1/\kappa(p)>P$, by the symmetry $u\mapsto1/u$ of $u^P+u^{-P}=P(u+u^{-1})$.)
+\end{proof}
+
+The number $\kappa(p)$ is the symmetry coefficient of $\Phi$ introduced by Bauschke, Bolte and Teboulle (2017). Since a function and its convex conjugate have the same coefficient (Bauschke, Bolte and Teboulle, 2017, as reported by Nilsson and Giselsson, 2025), $\kappa(p)$ is also the symmetry coefficient of $|x|^p$, which Nilsson and Giselsson (2025) computed: they give it in radicals for $p=3,4,6,8,10$, characterize the minimizer as the root of a polynomial, and prove $\kappa(p)>1/(2p)$ and $\kappa(p)\sim1/(2p)$. The equation $\cosh(Pv)=P\cosh v$ is a different form of their characterization. The identities in the proofs of Lemmas~\ref{lem:origin} and~\ref{lem:kappa} are checked symbolically, for $p=5/2,3,4,6,10$, by \prog{bregman_bound/bregman_identities.py}, and $\kappa(p)$ is computed from the cosh equation and, independently, by direct minimization in \prog{bregman_bound/kappa_values.py} (which also reproduces the radical value of Nilsson and Giselsson at $p=3$).
+
+Define $q_\infty(p)=1+\kappa(p)$ for $p>2$, and $q_\infty(2)=2$. Substituting $P=p-1$ and $\kappa=q_\infty-1$ in $1-P\kappa=\kappa^{p/(p-2)}(P-\kappa)$ and dividing by $pq_\infty$ gives~\eqref{eq:frontier}; and for $1\le q\le p/(p-1)$, $pq\,[1/p+1/q-1-(1/q-1/p)(q-1)^{p/(p-2)}]=h(q-1)$ with $0\le q-1\le1/P$, so by Lemma~\ref{lem:kappa} the inequality of the abstract holds exactly when $q\le q_\infty(p)$.
+
+\begin{theorem}[Many goods]\label{thm:many}
+Under Assumption~\ref{A1}, suppose there is a good $s$ and a number $p\ge2$ such that $r_{is}(x)\le p$ for all $i,x$, and $r_{ig}(x)\le q_\infty(p)$ for all $i$, all $g\neq s$ and all $x$. Then every equilibrium is regular with index $+1$, and the equilibrium is unique. This holds for every number of goods and agents.
+\end{theorem}
+\begin{proof}
+For $p=2$, $q_\infty=2$ and this is the uniform bound of the companion paper (its Theorem~8, which gives regularity and index $+1$). Let $p>2$ and use $\Phi(x)=|x|^{p'}/p'$. Given a nonconstant $y$, take positions $\xi_g=y_g-y_s$. The special good sits at $0$ and satisfies~\eqref{eq:star} by Lemma~\ref{lem:origin}, since $R_s-1\le p-1=P$. Every other good with $R_g>1$ satisfies~\eqref{eq:star} at any position by Lemma~\ref{lem:kappa}, since $R_g-1\le\kappa(p)\le D(a,\xi_g)/D(\xi_g,a)$ for $a\neq\xi_g$ (for $a=\xi_g$ both sides of~\eqref{eq:star} vanish; if $\xi_g=0$ the ratio is $P\ge\kappa$). By Theorem~\ref{thm:breg}, $\det\hat K\neq0$ at every equilibrium configuration satisfying the bounds.
+
+\emph{Sign.} Fix an equilibrium configuration and deform it by $r_{ig}(\tau)=\tau r_{ig}+(1-\tau)$, $\tau\in[0,1]$, keeping expenditures $e_i$ and endowment shares $\theta_i$ fixed, with $a_i(\tau)=e_i/r_i(\tau)$. The net trades $T_i=e_i-(\sum_ge_{ig})\theta_i$ do not depend on $\tau$, so markets still clear; $a_i(\tau)$ stays positive and continuous; and since $p\ge1$ and $q_\infty(p)\ge1$, the deformed RRAs still satisfy the bounds. So $\det\hat K(\tau)\neq0$ for all $\tau$. At $\tau=0$ every RRA equals $1$; then for $g\neq h$, $K_{gh}=\sum_i(a_{ig}/A_i)(T_{ih}-a_{ih})$ with $T_{ih}-a_{ih}=-\pi_h\omega_{ih}\le0$, strictly negative for some agent, and the columns of $K$ sum to zero, so $\hat K(0)$ has a positive, strictly dominant diagonal by columns and $\det\hat K(0)>0$ (the argument of the companion paper's Theorem~11). By continuity $\det\hat K(1)>0$. So every equilibrium is regular with index $+1$, and since the indices sum to $+1$, there is exactly one.
+\end{proof}
+
+\begin{corollary}[P-matrix]\label{cor:P}
+Under the hypotheses of Theorem~\ref{thm:many}, at every equilibrium the matrix $\hat K$ with the special good $s$ as numeraire is a P-matrix: all its principal minors are positive. So is the reduced Jacobian $-D_{\hat\pi}\hat z$ with numeraire $s$.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{thm:breg} shows more than nonsingularity: at an equilibrium configuration, $\varphi(x)^\top Kx>0$ for every nonconstant $x$ with $x_s=0$, because for such $x$ every good's position satisfies~\eqref{eq:star} (proof of Theorem~\ref{thm:many}) and the argument never used $Kx=0$ before the last line (for $x_s\neq0$ the special good violates~\eqref{eq:star}, and the inequality can fail); for $p=2$ read $\varphi(x)=x$. Take $x=(0,\hat x)$ with $\hat x\neq0$. Since $\varphi(0)=0$, $\sum_{g\neq s}\varphi(\hat x_g)(\hat K\hat x)_g>0$, so some $g$ has $\varphi(\hat x_g)(\hat K\hat x)_g>0$, and because $\varphi$ preserves sign, $\hat x_g(\hat K\hat x)_g>0$. A matrix that reverses the sign of no nonzero vector in this sense is a P-matrix (Fiedler and Pt\'ak, 1962; Gale and Nikaido, 1965), so $\hat K$ is a P-matrix. In particular $\det\hat K>0$ directly, without the deformation argument. Since $\hat K=-\hat D\,(D_{\hat\pi}\hat z)\,\hat D$ with $\hat D$ the positive diagonal matrix of the prices of the goods other than $s$, and a positive diagonal congruence preserves principal minors in sign, $-D_{\hat\pi}\hat z$ is a P-matrix as well.
+\end{proof}
+
+\begin{remark}[A logarithmic norm]\label{rem:lognorm}
+Up to the positive factor $\|x\|_{p'}^{p'-2}$, $\varphi(x)$ with $\Phi=|x|^{p'}/p'$ is the duality map of the $\ell_{p'}$ norm. So the property used in the proof of Corollary~\ref{cor:P}, $\varphi(\hat x)^\top\hat K\hat x>0$ for every $\hat x\neq0$, says (by compactness of the unit sphere) that the logarithmic norm of $-\hat K$ for the $\ell_{p'}$ norm is negative (on logarithmic norms see Söderlind, 2006). The quadratic case is positive definiteness of the symmetric part, and the limit $p'\to1$ is strict column dominance, the two endpoints of the companion paper. What is specific here is that this bound is proved agent by agent, through one inequality between two Bregman divergences.
+\end{remark}
+
+\begin{remark}[Shape of the bound]\label{rem:shape}
+$q_\infty$ is continuous and strictly decreasing on $(2,\infty)$, with $q_\infty(p)\to2$ as $p\downarrow2$ and $q_\infty(p)\to1$ as $p\to\infty$. For continuity and monotonicity, write $h(k,P)=1-Pk-k^{(P+1)/(P-1)}(P-k)$: by the proof of Lemma~\ref{lem:kappa}, $h_k<-P$ at $k=\kappa$, and $h_P=-k-k^{e}\big[1+2(P-k)(-\log k)/(P-1)^2\big]<0$ for $0<k<1$, so by the implicit function theorem $\kappa$ is $C^1$ with $\kappa'(P)=-h_P/h_k<0$ (Lemma~\ref{lem:mono} below gives another proof). As $p\downarrow2$, $\kappa(p)<1/P\to1$, and if $\kappa$ stayed below $1-\delta$ along a sequence, $\kappa^{p/(p-2)}\to0$ and the equation would force $P\kappa\to1$, hence $\kappa\to1$, a contradiction; so $\kappa(p)\to1$. For large $p$, $\cosh(Pv)\ge e^{Pv}/2$ and $\cosh v\le e^{v}$ give $e^{(P-1)v}\le2\cosh(Pv)/\cosh v=2P$, so $v\le\log(2P)/(P-1)\to0$, and $e^{Pv}=2P\cosh v-e^{-Pv}$, so $P\kappa=Pe^{-Pv}e^{v}=e^{v}/(2\cosh v-e^{-Pv}/P)\to1/2$ (equivalently $\kappa(p)\sim1/(2p)$, Nilsson and Giselsson, 2025, Theorem~4.2): for a very curved good, the other goods may carry half of the excess curvature $1/(p-1)$ that the pairwise condition allows. Their bound $\kappa(p)>1/(2p)$ gives a simple rule: every other good may carry RRA up to $1+1/(2p)$, for any number of goods. At $p=4$ and $p=6$ the values are particularly simple (both were known; Nilsson and Giselsson, 2025, also give radical forms for $p=3,8,10$): at $p=4$, $\kappa=2-\sqrt3$ and $q_\infty=3-\sqrt3$; at $p=6$, $e^{v}$ is the golden ratio, $\kappa=(7-3\sqrt5)/2$ and $q_\infty=(9-3\sqrt5)/2$.
+\end{remark}
+
+\begin{remark}[Where the certificate is tight]\label{rem:tight}
+Two kinds of agents make the inequalities in the proof of Theorem~\ref{thm:breg} hold with equality in the limit in which the bought good's share tends to $0$. The first kind owns a good and buys good $s$ at RRA $p$: by Lemma~\ref{lem:origin} this is tight in every direction. The second kind owns a good at position $a$ and buys a good at position $b$, on the other side of $s$ and much farther from it, at RRA $q$, with $a/b=-(t^*)^P$; at $p=6$, $t^*=0.381966\ldots$ and $(t^*)^P\approx0.0081$. The linear programs of Sections~\ref{sec:sharp} and~\ref{sec:limit} find these two kinds of agents in their sign-reversing configurations, together with chains of agents that pass from one good to the next. A finite economy can only approximate the second kind with goods placed at many scales, which is why the threshold approaches $q_\infty$ slowly as the number of goods grows.
+\end{remark}
+
+\begin{remark}[Several curved goods]\label{rem:several}
+Theorem~\ref{thm:breg} also covers other bound profiles. With the same $\Phi$, any good placed at the origin may carry RRA up to $p$, but in a given direction only goods with equal $y$-coordinate share a position; so the theorem as stated needs a single special good. Goods with RRA at most $1$ are free. Finding the best $\Phi$ for general profiles is open.
+\end{remark}
+
+\section{Finitely many goods: examples}\label{sec:sharp}
+Proposition~10 of the companion paper (pairwise necessity) shows that the frontier for $n$ goods is at most $p/(p-1)$ for every $n$, and its four-good economies (its Proposition~13 and Section~6) show that, for $n\ge4$, it lies strictly below at $p=3$, $4$ and $6$. Theorem~\ref{thm:many} shows that it lies above $q_\infty(p)$ for every $n$. Write $q_n(p)$ for the supremum of the $q$ such that, with $n$ goods and bounds $(p,q,\dots,q)$, every equilibrium configuration has $\det\hat K>0$, that is, index $+1$. Theorem~\ref{thm:many} gives $q_n(p)\ge q_\infty(p)$ for every $n$, and by Lemma~\ref{lem:split} below, $q_n(p)$ is nonincreasing in $n$. If $q<q_n(p)$, every equilibrium of every $n$-good economy with these bounds is regular with index $+1$, so the equilibrium is unique; hence $q_n(p)\le q^*(p,n)$, the companion paper's critical bound defined by uniqueness, and Proposition~\ref{prop:qstar} below shows that $q^*(p,n)$ also converges to $q_\infty(p)$. (The companion paper calls the goods $0,1,2,3$; here the special good is $s$.)
+
+\begin{proposition}[Nineteen goods; computer-assisted]\label{prop:19}
+There is an equilibrium configuration with $19$ goods, bounds $(6,1.156,\dots,1.156)$ and $37$ agents, each endowed with one good, with $\det\hat K<0$. Hence $q_\infty(6)\le q_{19}(6)<1.156$. The check is in exact rational arithmetic (program \prog{finitely_many_goods/check_many_good_examples.py}, data \prog{data/example_19goods_p6_q1156.json}, saved output \prog{outputs/check_many_good_examples.txt}).
+\end{proposition}
+The configuration was found by a refinement (a cutting plane over agent types) of the linear-programming search described in Appendix~C of the companion paper, run on the $23$ goods $0,\pm\rho^j$ ($\rho=1/2$, $j=0,\dots,10$) around the special good; the configuration uses $19$ of them: $0$, $-\rho^0,\dots,-\rho^{10}$ and $\rho^1,\dots,\rho^7$. It was then made interior with $\varepsilon=10^{-10}$: an agent that buys a good at the margin spends a share $\varepsilon$ on it, all weights are moved into the open simplex as $(w+\varepsilon^2\one)/(1+19\varepsilon^2)$, an RRA that is $0$ in the limit is set to $\varepsilon^2$, the shares of agents that buy two goods are rounded to rationals with denominator at most $10^6$, and the RRA of the endowed good, which does not enter, is set to $1$, which is within every bound. With $\varepsilon=10^{-7}$ the same agent types give $\det\hat K>0$ (saved search log \prog{outputs/lp_threshold_logs.txt}), so the sign depends on the realization. The data file lists, for every agent, its home good, mass, shares and RRA values as exact rationals; the masses are those of the search, rounded to seven digits and then corrected by an exact least-norm correction so that markets clear exactly. The program checks positivity, the bounds, that every good is owned and that $\sum_iT_i=0$; it builds $K$ from the Jacobian formula of the companion paper's Lemma~3 rather than from the flow form, and finds $\det\hat K=-6.513\times10^{-2}$ for three choices of numeraire. It also multiplies every RRA on the goods other than $s$ by $1-10^{-6}$ at fixed expenditures, which keeps every $T_i$ and hence market clearing; the resulting configuration has bounds $(6,1.155999,\dots)$ and still $\det\hat K<0$, which gives the strict inequality $q_{19}(6)<1.156$. By the CRRA realization in the companion paper's Appendix~C and its Lemma~2, a nearby regular economy with CRRA components and the same bounds has at least three equilibria.
+
+\paragraph{Numerical thresholds.} All numbers in this paragraph are floating-point linear-programming values, not certified; their saved logs are in \prog{outputs/lp_threshold_logs.txt}. On families of goods at geometric positions, the threshold of the linear program over agent types for $p=6$ decreases as the family grows: about $1.1550$ with $17$ goods ($\rho=1/2$), $1.1532$ with $21$ goods ($\rho=0.6$), $1.1493$ with $83$ goods ($\rho=0.85$, types restricted to those that bind), $1.1482$ with $123$ goods and $1.1475$ with $183$ goods, against $q_\infty(6)\approx1.14590$. The thresholds for $83$ goods and more use restricted type sets and are heuristic. The same method gives configurations with $\det\hat K<0$, checked in exact rational arithmetic by the program of Proposition~\ref{prop:19} (data \prog{data/example_23goods_p3_q1475.json}, \prog{data/example_17goods_p4_q13.json}, \prog{data/example_20goods_p10_q1085.json}; realization as above with $\varepsilon=10^{-7}$), for other $p$: $23$ goods with bounds $(3,1.475,\dots)$ (pairwise $1.5$, four-good upper bound $1.4959074$, $q_\infty(3)\approx1.4354$), $17$ goods with $(4,1.3,\dots)$ (pairwise $4/3$, four-good upper bound $1.3266116$, $q_\infty(4)\approx1.2679$) and $20$ goods with $(10,1.085,\dots)$ (pairwise $10/9$, $q_\infty(10)\approx1.0733$). Where the four-good upper bound is known, many goods push the frontier well below it, toward $q_\infty$. Uniform grids converge far more slowly (about $1.1684$ with $18$ goods and $1.162$ with $34$ goods), because the binding agents of the second kind need goods at ratio about $0.008$ of each other.
+
+Section~\ref{sec:limit} proves that the frontier $q_n(p)$ converges to $q_\infty(p)$. The thresholds of a fixed geometric family need not converge to $q_\infty$: on goods at $0,\pm2^{-j}$ the network threshold of Section~\ref{sec:limit} stays near $1.160$ from $23$ to $39$ goods, and the convergence needs families that become finer in ratio as well as wider, like the grids $F_n$ used there.
+
+\section{The bound is the many-goods limit}\label{sec:limit}
+This section shows that for $q>q_\infty(p)$, some finite economy with bounds $(p,q,\dots,q)$ has several equilibria. Together with Theorem~\ref{thm:many} this identifies $q_\infty$ as the exact limit of the frontier. The proof is by duality. Sign-reversing configurations, which give singular or negative ones, are assembled from two kinds of extreme agents, which we describe as the edges of a network on the real line; the dual of the resulting linear system is a discrete version of the Bregman certificate of Theorem~\ref{thm:breg}; and a compactness and scaling argument shows that once the number of goods is unlimited, every certificate yields a power certificate, whose exponent the special good bounds by $p'$ (the best choice).
+
+Throughout, $p>2$, $P=p-1$, $p'=p/(p-1)$, $q\in(1,p']$ and $Q=q-1$. (For $p=2$, $q_\infty=2$ is already sharp with two goods by the companion paper's Corollary~6, and for $q>p'$ its Theorem~5 gives an equilibrium of index $-1$ with two goods and its Proposition~10 with any number $n\ge2$ of goods.) Goods are labeled by distinct real numbers, their positions; the special good $s$ sits at $0$. Write $R(0)=p$ and $R(x)=q$ for $x\neq0$.
+
+\subsection*{Networks}
+For goods $k\neq h$ put $d_{kh}=e_h-e_k$ and, for $b\in[0,1]$, $u_{kh}(b)=(1-b)e_k+b\,e_h$.
+
+\begin{definition}
+A \emph{network} on a finite set $F\subset\mathbb R$ with $0\in F$ is a finite list of edges $(k,h,b,f)$ with $k\neq h$ in $F$, $b\in[1/R(h),1]$ and $f\ge0$, such that $\sum f\,d_{kh}=0$ (a circulation). Its matrix is $K=\sum f\,u_{kh}(b)\,d_{kh}^\top$, and $\hat K$ deletes the row and column of good $0$.
+\end{definition}
+
+An edge is an agent who owns good $k$ and buys good $h$ at the margin. If $b=1/r<1$, it is the limit of an agent endowed with good $k$ only, with weights $(1-\varepsilon)e_k+\varepsilon e_h$, RRA $r\in[1,R(h)]$ on good $h$ and scale $A=fb/\varepsilon$; if $b=1$, it is an agent endowed with good $k$ who spends everything on good $h$, at any RRA $r\in(0,R(h)]$, with $A=f/r$. Indeed, in the flow form~\eqref{eq:flow}, $K_i=A_i[\operatorname{diag}(w_i)-w_iu_i^\top]$ and $T_i=A_i(w_i-u_i)$ with $u_i=w_i\circ(1-r_i)+(r_i^\top w_i)\theta_i$, and direct computation gives $T_i=f\,d_{kh}$ exactly and $K_i=f\,u_{kh}(b)\,d_{kh}^\top+O(f\varepsilon)$ in the first case, and $K_i=f\,e_hd_{kh}^\top$, $T_i=f\,d_{kh}$ in the second.
+
+\begin{lemma}[Networks are limits of economies]\label{lem:real}
+If a network on $F$ has $\det\hat K<0$, there is an equilibrium configuration with $|F|$ goods, bound $p$ on good $0$ and $q$ on the others, and $\det\hat K<0$. Hence some regular economy with CRRA components and these bounds has at least three equilibria.
+\end{lemma}
+\begin{proof}
+Replace each edge by the agent just described, with weights moved into the open simplex, $w\mapsto(w+\delta\one)/(1+|F|\delta)$ with $\delta=\varepsilon^2$, RRA $1$ on goods where the agent has negligible weight, and RRA $1$ on the endowed good $k$, where it cancels. Since an edge agent with $b<1$ has scale $fb/\varepsilon$, the shift changes its $K_i$ and $T_i$ by $O(f\delta/\varepsilon)=O(f\varepsilon)$; so the aggregate $K$ and $T=\sum_iT_i$ move by $O(\varepsilon)$, and $\one^\top T_i=0$ for every agent, so the residual $T$ lies in $\one^\perp$ and is small. Fix a spanning tree on $F$ and, for each tree edge in each orientation, an interior agent endowed with $k$ who spends almost all on $h$ at RRA $1$; for small $\delta$ their net trades are close to $d_{kh}$ and $d_{hk}$, so they positively span $\one^\perp$ (positive spanning of a subspace by vectors lying in it is an open condition), and the residual is canceled by masses of order $\varepsilon$, all strictly positive (a positively spanning family admits a strictly positive combination equal to $0$, which can be added), whose contribution to $K$ is of the same order. This gives equilibrium configurations, with every good owned and all data interior, whose $\hat K$ converges to the network's $\hat K$; for small $\varepsilon,\delta$, $\det\hat K<0$. The CRRA realization (companion paper, Appendix~C) gives a CRRA economy with a regular equilibrium of index $-1$, and by the companion paper's Lemma~2 a nearby regular economy with the same components has at least three equilibria.
+\end{proof}
+
+\begin{lemma}[A sign-reversing direction gives a negative minor]\label{lem:merge}
+Let a network on $F$ and the position vector $x=(x_g)_{g\in F}$, $x_g=g$, satisfy $x_g(Kx)_g<0$ for every $g\in F\setminus\{0\}$. Then some network on a subset $F'\subseteq F$ with $0\in F'$ has $\det\hat K<0$.
+\end{lemma}
+\begin{proof}
+Write $A=\hat K$ and $\hat x$ for $x$ without its zero coordinate; since $x_0=0$, $(Kx)_g=(A\hat x)_g$ for $g\neq0$. Let $\Delta$ be diagonal with $\Delta_{gg}=-(A\hat x)_g/\hat x_g>0$. Then $(A+\Delta)\hat x=0$, so $\det(A+\Delta)=0$. But $\det(A+\Delta)=\sum_{S}\big(\prod_{g\notin S}\Delta_{gg}\big)\det A_{SS}$, summed over subsets $S$ with $\det A_{\emptyset\emptyset}=1$; if every principal minor were nonnegative, this would be at least $\prod_g\Delta_{gg}>0$. So $\det A_{SS}<0$ for some nonempty $S$. Merge every good outside $S$ into good $0$: map each edge $(k,h,b,f)$ to $(\sigma k,\sigma h,b,f)$, where $\sigma$ fixes $S$ and sends the rest to $0$, and drop edges with $\sigma k=\sigma h$. An edge whose receiver becomes $0$ keeps $b\ge1/R(h)\ge1/p$, which is admissible there because $q\le p$. Node balances on $S$ are unchanged and the balance at $0$ is their negative, so the result is a network on $S\cup\{0\}$; and since dropped edges have $u$ and $d$ supported off $S$, its $\hat K$ is exactly $A_{SS}$.
+\end{proof}
+
+\subsection*{The dual: discrete Bregman certificates}
+For functions $\Phi,Y$ on a set containing $k,h$, write $D(k,h)=\Phi(k)-\Phi(h)-Y(h)(k-h)$.
+
+\begin{lemma}[Duality]\label{lem:dual}
+Let $F\subset\mathbb R$ be finite with $0\in F$. If no network on $F$ satisfies $x_g(Kx)_g<0$ for all $g\in F\setminus\{0\}$, then there are $\Phi,Y:F\to\mathbb R$ with $\Phi(0)=Y(0)=0$, $Y\not\equiv0$, and, for all $k\neq h$ in $F$,
+\begin{equation}\label{eq:dual}
+D(k,h)\ge0\qquad\text{and}\qquad D(k,h)\ge(R(h)-1)\,D(h,k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $u_{kh}(b)$ is affine in $b$ and $T$ does not depend on $b$, every network is a nonnegative combination of unit edges with $b\in\{1/R(h),1\}$. A unit edge contributes $(x_h-x_k)\,u_{kh}(b)$ to $Kx$ and $d_{kh}$ to the circulation. By Motzkin's transposition theorem, if the system $f\ge0$, $\sum f\,d=0$, $x_g\big(\sum f\,(x_h-x_k)u_{kh}(b)\big)_g<0$ for $g\neq0$ has no solution, there are $y\ge0$, $y\neq0$, indexed by $F\setminus\{0\}$, and $\mu\in\mathbb R^F$ with
+\[
+(x_h-x_k)\big[b\,Y(h)+(1-b)\,Y(k)\big]+\mu_h-\mu_k\ge0\quad\text{for every unit edge},
+\]
+where $Y(g)=y_gx_g$ and $Y(0)=0$. Put $\Phi=\mu_0-\mu$. For $b=1$ this reads $D(k,h)\ge0$. For $b=1/R$, multiplying by $R$ gives $[\Phi(k)-\Phi(h)-Y(h)(k-h)]+(R-1)[\Phi(k)-\Phi(h)+Y(k)(h-k)]\ge0$, which is $D(k,h)\ge(R-1)D(h,k)$. Finally $Y\not\equiv0$ because $y\neq0$ and $x_g\neq0$ for $g\neq0$.
+\end{proof}
+
+So~\eqref{eq:dual} is the star condition~\eqref{eq:star} of Theorem~\ref{thm:breg}, imposed on finitely many positions, with $Y$ in the role of $\varphi$. The power certificate of Theorem~\ref{thm:many} satisfies it on every $F$ when $q\le q_\infty(p)$. We now show that nothing satisfies it on every $F$ when $q>q_\infty(p)$.
+
+\begin{lemma}[A priori bounds]\label{lem:apriori}
+Let $(\Phi,Y)$ satisfy~\eqref{eq:dual} on $F$, with $\Phi(0)=Y(0)=0$. For $g\in F\setminus\{0\}$, $q\,\Phi(g)\le g\,Y(g)\le p'\,\Phi(g)$. For $a,b\in F$ on the same side of $0$ with $|a|<|b|$,
+\[
+\Phi(b)\ge\Phi(a)\Big(1+q\big(\tfrac{|b|}{|a|}-1\big)\Big),\qquad \Phi(a)\ge\Phi(b)\Big(1-p'\big(1-\tfrac{|a|}{|b|}\big)\Big).
+\]
+If $h,k\in F$ lie on opposite sides of $0$ with $\Phi(h)=0<\Phi(k)$, then $|h|\le|k|/Q$.
+\end{lemma}
+\begin{proof}
+With receiver $0$ and sender $g$: $D(g,0)=\Phi(g)$ and $D(0,g)=gY(g)-\Phi(g)$, so $\Phi(g)\ge P(gY(g)-\Phi(g))$, that is $gY(g)\le p'\Phi(g)$. With receiver $g$ and sender $0$: $gY(g)-\Phi(g)\ge Q\Phi(g)$. Take $0<a<b$ (the negative side is symmetric). From $D(b,a)\ge0$, $\Phi(b)\ge\Phi(a)+Y(a)(b-a)\ge\Phi(a)+q\Phi(a)(b-a)/a$; from $D(a,b)\ge0$, $\Phi(a)\ge\Phi(b)-Y(b)(b-a)\ge\Phi(b)-p'\Phi(b)(b-a)/b$. If $\Phi(h)=0$ then $Y(h)=0$ by the first claim, and with receiver $h$ and sender $k$, $D(k,h)=\Phi(k)$ and $D(h,k)=Y(k)(k-h)-\Phi(k)$, so $q\Phi(k)\ge QY(k)(k-h)\ge Qq\Phi(k)(1+|h|/|k|)$, which forces $|h|\le|k|(1-Q)/Q$.
+\end{proof}
+
+\subsection*{The continuum cone}
+Let $\mathcal C_q$ be the set of pairs of functions $(\Phi,Y)$ on $\mathbb R$ with $\Phi(0)=Y(0)=0$ that satisfy~\eqref{eq:dual} for all $k\neq h$ in $\mathbb R$. It is a convex cone, closed under the reflection $(\Phi,Y)\mapsto(\Phi(-\cdot),-Y(-\cdot))$ and the dilations $(\Phi,Y)\mapsto(\Phi(\lambda\cdot),\lambda Y(\lambda\cdot))$, $\lambda>0$, because both maps send $D(k,h)$ to $D(\pm\lambda k,\pm\lambda h)$ and $R(\lambda x)=R(x)$.
+
+\begin{proposition}[From finite to continuum]\label{prop:limit}
+If~\eqref{eq:dual} has a solution with $Y\not\equiv0$ on every finite $F\ni0$, then $\mathcal C_q\neq\{0\}$.
+\end{proposition}
+\begin{proof}
+Fix $\rho_0\in(1/p,1)$, and let $F_n=\{0\}\cup\{\pm\rho_0^{\,j/2^n}:j\in\mathbb Z,\ |j|\le n2^n\}$. These sets are nested and their union $\mathcal D$ is dense. For every $n$ with $\rho_0^{-2n}>1/Q$ take a solution $(\Phi_n,Y_n)$ on $F_n$. Some $Y_n(g)\neq0$, so $\Phi_n(g)>0$ by Lemma~\ref{lem:apriori}; the two inequalities there spread positivity to the whole side of $g$, upward always and downward because consecutive ratios are at least $\rho_0>1/p$; and the last claim, applied to the extreme points $\pm\rho_0^{\pm n}$, spreads it to the other side. Normalize $\Phi_n(1)+\Phi_n(-1)=1$. For $x\in F_m$ and $n\ge m$, $\Phi_n(x)\le1$ if $|x|\le1$, and if $|x|=\rho_0^{-t}>1$, a chain of $t2^n$ consecutive steps gives $\Phi_n(x)\le(1-p'(1-\rho_0^{2^{-n}}))^{-t2^n}$, which converges to $|x|^{p'}$ and is therefore bounded in $n$; and $|Y_n(x)|\le p'\Phi_n(x)/|x|$. A diagonal subsequence converges pointwise on the countable set $\mathcal D$, and the limit satisfies~\eqref{eq:dual} for all pairs in $\mathcal D$, with $\Phi(1)+\Phi(-1)=1$. By $D\ge0$, $Y$ is nondecreasing on $\mathcal D$, hence bounded on bounded sets, and $Y(a)(b-a)\le\Phi(b)-\Phi(a)\le Y(b)(b-a)$ for $a<b$ in $\mathcal D$, so $\Phi$ is convex and Lipschitz on bounded subsets of $\mathcal D$ and extends continuously to $\mathbb R$. Keep $Y$ on $\mathcal D$ and define it off $\mathcal D$ by right limits along $\mathcal D$. For a pair $(k,h)$, approach each endpoint not in $\mathcal D$ from the right along $\mathcal D$ and hold each endpoint in $\mathcal D$ fixed (in particular $h=0$ keeps $R(h)=p$); every inequality in~\eqref{eq:dual} passes to the limit, so the extension lies in $\mathcal C_q$, and it is nonzero.
+\end{proof}
+
+\begin{lemma}[Structure of the cone]\label{lem:cone}
+Let $(\Phi,Y)\in\mathcal C_q$ be nonzero. Then $\Phi$ is convex with $Y(x)\in\partial\Phi(x)$, $\Phi(x)>0$ for all $x\neq0$, and for $x,z$ of the same sign with $|x|<|z|$,
+\[
+(|z|/|x|)^{q}\,\Phi(x)\le\Phi(z)\le(|z|/|x|)^{p'}\,\Phi(x).
+\]
+\end{lemma}
+\begin{proof}
+$D\ge0$ says $Y(h)$ is a subgradient at $h$, so $\Phi$ is convex, minimal at $0$, and $\Phi'=Y$ almost everywhere. If $\Phi(a)=0$ for some $a>0$, then $\Phi=0$ on $[0,a]$, and the second inequality of Lemma~\ref{lem:apriori} (which holds for all pairs) gives $\Phi=0$ on $[a,pa)$, hence on $(0,\infty)$; similarly on the negative side. If $\Phi$ vanished on one side and not on the other, the last claim of Lemma~\ref{lem:apriori} would fail for $|h|>|k|/Q$. Since $\Phi\not\equiv0$ (else $Y=0$ by the first claim of the lemma), $\Phi>0$ off $0$. Then $\log\Phi$ is locally absolutely continuous on each side with $(\log\Phi)'=Y/\Phi\in[q/x,p'/x]$ almost everywhere for $x>0$ (and symmetrically), and integrating gives the bounds.
+\end{proof}
+
+\begin{lemma}[Monotonicity of $\kappa$]\label{lem:mono}
+$\kappa(p)$ is strictly decreasing in $p$ on $(2,\infty)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:kappa}, $\kappa=e^{-(P-1)v}$, where $v=v(P)>0$ is the unique root of $g(P,v)=\cosh(Pv)-P\cosh v$. There $g_v=P(\sinh(Pv)-\sinh v)>0$, so $v$ is differentiable and
+\[
+\frac{d}{dP}\big[(P-1)v\big]=\frac{v\,g_v-(P-1)g_P}{g_v}=\frac{v\sinh(Pv)-Pv\sinh v+(P-1)\cosh v}{P(\sinh(Pv)-\sinh v)}>0,
+\]
+using $g_P=v\sinh(Pv)-\cosh v$ and $\sinh(Pv)\ge P\sinh v$ for $P\ge1$, $v\ge0$ (convexity of $\sinh$ on $[0,\infty)$).
+\end{proof}
+
+\begin{proposition}[Only power certificates matter]\label{prop:power}
+If $\mathcal C_q\neq\{0\}$, then $q\le q_\infty(p)$.
+\end{proposition}
+\begin{proof}
+\emph{A dilation eigenvector.} Let $\mathcal B=\{(\Phi,Y)\in\mathcal C_q:\Phi(1)+\Phi(-1)=1\}$, a nonempty convex subset of $\mathbb R^{\mathbb R}\times\mathbb R^{\mathbb R}$ with the product topology. By Lemma~\ref{lem:cone}, $0\le\Phi(x)\le\max(|x|^q,|x|^{p'})$ and $|Y(x)|\le p'\Phi(x)/|x|$ on $\mathcal B$, and every defining condition involves finitely many coordinates, so $\mathcal B$ is compact. Fix $\lambda>1$ and let $\mathcal T(\Phi,Y)=(\Phi(\lambda\cdot),\lambda Y(\lambda\cdot))/(\Phi(\lambda)+\Phi(-\lambda))$. The denominator is at least $\lambda^q$ by Lemma~\ref{lem:cone}, so $\mathcal T$ is a continuous map of $\mathcal B$ into itself, and by the Schauder--Tychonoff theorem it has a fixed point: $\Phi(\lambda x)=c\,\Phi(x)$ and $\lambda Y(\lambda x)=c\,Y(x)$ for all $x$. By Lemma~\ref{lem:cone}, $c=\lambda^\alpha$ with $\alpha\in[q,p']$.
+
+\emph{Averaging.} Put $\Psi(x)=\int_0^1\lambda^{-\alpha\theta}\Phi(\lambda^\theta x)\,d\theta$ and $\Upsilon(x)=\int_0^1\lambda^{(1-\alpha)\theta}Y(\lambda^\theta x)\,d\theta$ ($Y$ is monotone on each side, so the integrand is measurable). Each inequality in~\eqref{eq:dual} is linear in the values at two points and holds for every dilate, so $(\Psi,\Upsilon)\in\mathcal C_q$; similarly $\Upsilon(x)\in\partial\Psi(x)$. Because $\theta\mapsto\lambda^{-\alpha\theta}\Phi(\lambda^\theta x)$ has period $1$, $\Psi(\lambda^\sigma x)=\lambda^{\alpha\sigma}\Psi(x)$ for every real $\sigma$; so $\Psi(x)=\Psi(\pm1)|x|^\alpha$ on each side, with $\Psi(1)+\Psi(-1)>0$. Then $\Psi$ is differentiable off $0$ and $\Upsilon=\Psi'$. Adding the reflection, $\big(|x|^\alpha,\ \alpha\operatorname{sgn}(x)|x|^{\alpha-1}\big)\in\mathcal C_q$ after scaling.
+
+\emph{The power case.} For this pair, $D$ is the Bregman divergence of $|x|^\alpha$, a positive multiple of the divergence of $|x|^{p_\alpha'}/p_\alpha'$ with $p_\alpha=\alpha/(\alpha-1)$. Since $q\le\alpha\le p'<2$, $p_\alpha\ge p>2$. Condition~\eqref{eq:dual} at receivers $h\neq0$ says $Q\le D(k,h)/D(h,k)$ for all $k\neq h$, so by Lemma~\ref{lem:kappa} $Q\le\kappa(p_\alpha)$, and by Lemma~\ref{lem:mono} $\kappa(p_\alpha)\le\kappa(p)$. Hence $q\le1+\kappa(p)=q_\infty(p)$.
+\end{proof}
+
+Conversely, for $q\le q_\infty(p)$, Lemmas~\ref{lem:origin} and~\ref{lem:kappa} say that $(|x|^{p'}/p',\varphi)\in\mathcal C_q$. So $q_\infty(p)$ is exactly the largest $q$ for which the cone of continuum certificates is nontrivial: whenever some continuum certificate exists, dilation, a fixed point and averaging produce a power certificate from it, and among power certificates the exponent $p'$ of Theorem~\ref{thm:many} is the best.
+
+\subsection*{The limit theorem}
+\begin{lemma}[Splitting a good]\label{lem:split}
+Splitting a good $g\neq s$ of an equilibrium configuration with $n$ goods into two copies gives an equilibrium configuration with $n+1$ goods, the same bounds and $\det\hat K'=\tfrac14\big(\sum_iA_iw_{ig}\big)\det\hat K$; in particular the sign of $\det\hat K$ is kept. Hence $q_n(p)$ is nonincreasing in $n$.
+\end{lemma}
+\begin{proof}
+Split a good $g\neq s$ into two copies $g,g'$: each agent's weight, endowment share and RRA on $g$ are divided equally between (respectively copied to) the copies. Let $E$ duplicate coordinate $g$ and let $H$ halve it into the two copies. From~\eqref{eq:flow}, $u_i'^\top E=u_i^\top$ and $\operatorname{diag}(w_i')E=H\operatorname{diag}(w_i)$, so $K'E=HK=E(I-\tfrac12e_ge_g^\top)K$, while $a=e_g-e_{g'}$ satisfies $K'a=\tfrac12\big(\sum_iA_iw_{ig}\big)a$. So $K'[E\ a]=[E\ a]\operatorname{diag}\big(D_0K,\,c\big)$ with $D_0=I-\tfrac12e_ge_g^\top$ and $c=\tfrac12\sum_iA_iw_{ig}>0$. For a matrix $M$ with zero row and column sums, all cofactors equal $\det\hat M$ and $\det(M+vv^\top)=(\one^\top v)^2\det\hat M$; applying this to $K'$ with $v=\one_{n+1}=E\one_n$ and using the similarity gives $\det\hat K'=c\cdot\tfrac12\det\hat K=\tfrac14\big(\sum_iA_iw_{ig}\big)\det\hat K$. Net trades split the same way, so markets still clear. If some $n$-good configuration with bounds $(p,q,\dots,q)$ has $\det\hat K\le0$, so does an $(n+1)$-good one, which gives the monotonicity of $q_n(p)$.
+\end{proof}
+
+\begin{theorem}[The bound is the limit]\label{thm:limit}
+Let $p>2$ and $q>q_\infty(p)$. Then for some $n$ there is an economy with $n$ goods, additively separable CRRA utilities, RRA at most $p$ on one good and at most $q$ on the others, and at least three equilibria. Together with Theorem~\ref{thm:many}, which gives $q_n(p)\ge q_\infty(p)$ for every $n$, it follows that $q_n(p)$ is nonincreasing in $n$ and converges to $q_\infty(p)$; the same holds for $p=2$.
+\end{theorem}
+\begin{proof}
+If $q>p'$, Proposition~10 and Lemma~2 of the companion paper give such an economy (with any number of goods). Otherwise, by Proposition~\ref{prop:power}, $\mathcal C_q=\{0\}$; by Proposition~\ref{prop:limit}, some finite $F\ni0$ admits no solution of~\eqref{eq:dual} with $Y\not\equiv0$; by Lemma~\ref{lem:dual}, some network on $F$ has $x_g(Kx)_g<0$ for all $g\neq0$; by Lemma~\ref{lem:merge}, some network on a subset has $\det\hat K<0$; and Lemma~\ref{lem:real} turns it into an economy. Its equilibrium configuration of index $-1$ gives $q_n(p)\le q$ for its number $n$ of goods, Lemma~\ref{lem:split} extends this to all larger $n$, and Theorem~\ref{thm:many} gives $q_n\ge q_\infty$. For $p=2$, $q_\infty=2=q_2(2)$.
+\end{proof}
+
+\begin{proposition}[The uniqueness frontier]\label{prop:qstar}
+For $p\ge2$ and $n\ge3$ let $q^*(p,n)$ be the supremum of the $q\ge1$ such that every $n$-good economy satisfying Assumption~\ref{A1}, with RRA at most $p$ on one good and at most $q$ on the others, has a unique equilibrium. Then $q^*(p,n)$ is nonincreasing in $n$ and converges to $q_\infty(p)$ as $n\to\infty$.
+\end{proposition}
+\begin{proof}
+\emph{Monotonicity.} Take an $n$-good economy with these bounds and several equilibria, and a good $g\neq s$. Replace every component $u_{ig}$ by the two components $v_{ig}(x_g)+v_{ig}(x_{g'})$ with $v_{ig}(y)=u_{ig}(2y)/2$, and split every endowment of good $g$ equally between $g$ and $g'$. Then $v_{ig}$ satisfies Assumption~\ref{A1}, $v_{ig}'(y)=u_{ig}'(2y)$ and the RRA of $v_{ig}$ at $y$ is $r_{ig}(2y)$, so the bounds are kept. If $\pi$ is an equilibrium of the old economy with demands $x_i$, then the prices $(\pi,\pi_{g'}=\pi_g)$ with demands $x_{ig}/2$ for both copies satisfy every agent's first-order conditions and budget and clear both markets; distinct equilibria give distinct equilibria. So the $(n+1)$-good economy has at least as many equilibria, and $q^*(p,n+1)\le q^*(p,n)$.
+
+\emph{Limit.} By Theorem~\ref{thm:many}, $q^*(p,n)\ge q_\infty(p)$. For $q>q_\infty(p)$ (and $p>2$), Theorem~\ref{thm:limit} gives some $n_0$ and an $n_0$-good economy with these bounds and at least three equilibria; splitting goods as above gives such an economy for every $n\ge n_0$, so $q^*(p,n)\le q$ for all $n\ge\max(n_0,3)$. For $p=2$, $q^*(2,n)=2=q_\infty(2)$ by the uniform bound and the companion paper's Proposition~10.
+\end{proof}
+
+The proof of Theorem~\ref{thm:limit} is not constructive about $n$, but its pieces are the ones the linear programs find. The dual of the network system on a grid is exactly the certificate problem~\eqref{eq:dual}. On geometric grids its threshold for $p=6$, computed in floating point by \prog{many_goods_limit/network_thresholds.py}, falls from about $1.1601$ ($23$ goods, ratio $1/2$) to $1.1531$ ($39$ goods, ratio $0.7$) and $1.1502$ ($127$ goods, ratio $0.8$); these network-only thresholds use two edge types only and are weaker at finite $n$ than the agent-type thresholds of Section~\ref{sec:sharp}. In an optimal network the binding edges are chains on one side of $s$, stars into and out of $s$, and jumps across $s$ near the ratio $(t^*)^P$ of Lemma~\ref{lem:kappa}, matching the tight cases of the certificate (Remark~\ref{rem:tight}). The scaling step explains the slow convergence: a finite grid can only approximate the self-similar structure that the fixed point produces.
+
+\section{Discussion}
+For bounds of the form $(p,q,\dots,q)$, the frontier now has the following shape. With two or three goods it is the pairwise curve $q=p/(p-1)$. With four goods it lies between $0.27$ and $0.28$ percent below at $p=3$ and between $0.709$ and $0.710$ percent below at $p=6$ (Appendix~C and the companion paper). As the number of goods grows it falls further, and it converges to the curve~\eqref{eq:frontier} (Theorem~\ref{thm:limit} and Proposition~\ref{prop:qstar}), which lies about $4$ to $5$ percent below the pairwise curve for $p$ between $3$ and $8$. For applications, Theorem~\ref{thm:many} gives a simple rule that does not depend on the number of goods: one good (for example, a durable or a risky asset in an Arrow--Debreu reading) may carry RRA $4$ if all others stay at or below $1.2679$ ($3-\sqrt3$, rounded down), or RRA $6$ if all others stay at or below $1.1458$.
+
+Bregman divergences and convex potentials appear in the analysis of t\^atonnement dynamics in Fisher markets (Cheung, Cole and Devanur, 2020); here they serve a different purpose, as a static certificate for the index of every equilibrium of an exchange economy. The same agent-by-agent argument applies to any potential $\Phi$: the certificate is a convex potential in the direction of price change, and each agent's contribution is controlled by one inequality between the two Bregman divergences of that potential. Quadratic potentials give the uniform bound, the absolute value formally gives the gross-substitutes endpoint, and power potentials give the many-goods frontier. Wang (2026) derives stability and uniqueness for economies with a large number of dated commodities and patient consumers; in the present setting, by contrast, more goods shrink the set of curvature bounds that guarantee uniqueness.
+
+\section*{Appendix A: a fourth good on the three-good frontier}
+This appendix asks a narrower question than Theorem~\ref{thm:many}. Put the first three goods on the three-good frontier of the companion paper: good $s$ has RRA at most $p$ and goods $a,b$ have RRA at most $q=p/(p-1)$, so that, with three goods, every economy has a unique equilibrium. Add a fourth good $c$ with RRA at most $r$. How large can $r$ be before uniqueness fails? Write $r^*(p)$ for the supremum of such $r$. By the uniform bound, $r^*(2)=2$, and the pairwise condition between $c$ and $s$ gives $r^*(p)\le p/(p-1)$ in general.
+
+\subsection*{Exact examples}
+In each example below, goods $a$ and $b$ are slightly inside the frontier, $q'=(1-\delta)\,p/(p-1)$ with $\delta=10^{-3}$, so every pair of goods satisfies $1/R_g+1/R_h\ge1$ strictly.
+
+\begin{proposition}[A fourth good; computer-assisted]\label{prop:fourth-ex}
+For each of the bound vectors $(R_s,R_a,R_b,R_c)$
+\[
+(10,\ 1.11,\ 1.11,\ 0.1),\qquad (10,\ 1.11,\ 1.11,\ 0.001),\qquad (9,\ 1.123875,\ 1.123875,\ 0.01),
+\]
+there is an equilibrium configuration, in the sense of Section~2, with seven agents, every agent endowed with a single good, all shares $w_{ig}$ and all RRAs $r_{ig}$ strictly positive and within the bounds, and $\sum_iT_i=0$ holding exactly, such that
+\[
+\det\hat K=-2.31\times10^{-6},\qquad -1.97\times10^{-8},\qquad -8.94\times10^{-8},
+\]
+respectively. Each value is computed in exact rational arithmetic (program \prog{fourth_good/check_fourth_good_examples.py}, data \prog{data/fourth_good_examples.json}, saved output \prog{outputs/check_fourth_good_examples.txt}). Hence each configuration has index $-1$, and by the CRRA realization and Lemma~2 of the companion paper, a nearby regular economy with CRRA components and the same bounds has at least three equilibria.
+\end{proposition}
+
+The configurations share one pattern. One agent owns $s$ and spends almost all of its weight on $c$. Two agents, endowed with $a$ and $b$ respectively, buy a very small amount of $s$ at RRA $p$; in the limit these are the two edge flows $s\leftrightarrow a$ and $s\leftrightarrow b$, which are exactly null on the frontier. One agent owns $c$ and buys $s$ and $b$. The remaining agents own $s$ and buy $a$ and $b$ at RRA $q'$, or hold mostly $c$ with a little of $a$. Weights that are zero in the limit are set to about $10^{-12}$, and the RRA of the endowed good, which does not enter, is set to a value within its bound. The data file lists every agent's home good, mass, shares and RRA values as exact rationals; the masses are those of the search output, rounded to six digits and then corrected by an exact least-norm correction so that markets clear exactly. The program checks positivity, the bounds, ownership and market clearing, builds $K$ from the Jacobian formula of the companion paper's Lemma~3, and finds the same $\det\hat K$ for all four numeraires. The determinants are small and some shares are about $10^{-12}$, so these are near-limit configurations; they are exact, but they sit close to the boundary.
+
+\begin{remark}\label{rem:fourth}
+So at $p=9$ and $p=10$ a fourth good with a very small curvature bound ($0.01$ and $0.001$) already creates an index $-1$ equilibrium, although every pair of goods satisfies the pairwise condition strictly; we expect, but have not proved, that $r^*(p)=0$ for every $p\ge9$. This is consistent with Theorem~\ref{thm:many}: the bound $q'\approx p/(p-1)$ on $a$ and $b$ lies above $q_\infty(p)$ (for example $1.11>q_\infty(10)\approx1.0733$), so the many-goods bound does not cover these economies; with $a$ and $b$ at most $q_\infty(p)$, Theorem~\ref{thm:many} rules out such examples for every bound on $c$ up to $q_\infty(p)$. It also contrasts with the companion paper's one-unrestricted-good theorem, where the other goods may carry RRA up to $1$.
+\end{remark}
+
+\subsection*{Numerical estimates (not proved)}
+We also computed a cutting-plane refinement of the linear-programming search described in Appendix~C of the companion paper, with the bounds $(p,q',q',r)$, $\delta=10^{-3}$. For each direction $y$ it maximizes a margin $t$ such that $G_{k,S}\ge t\,N_{k,S}$ on the simplex for every home good $k$ and every vertex $r_m\in\{0,R_m\}$, where $G_{k,S}$ is~\eqref{eq:F} and $N_{k,S}$ is a positive margin form; a separation oracle minimizes each quadratic form over the simplex. For each $(p,r)$ we minimized the margin over directions $y=(0,-(1-\tau),\tau,\varepsilon)$ on a grid of $\tau$ and $\varepsilon$ (\prog{fourth_good/margin_scan.py}, with \prog{fourth_good/margin_lp.py}; floating point). A negative margin indicates that some equilibrium configuration with those bounds is singular. A positive margin on the grid is \emph{not} a proof of uniqueness. The resulting estimates are:
+
+\begin{table}[h]\centering
+\begin{tabular}{lccccccccc}
+\toprule
+$p$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$\\
+\midrule
+$r^*(p)$ & $2$ & $1.4$--$1.5$ & $1.1$--$1.3$ & $0.8$--$1.0$ & $0.5$--$0.6$ & $0.2$--$0.3$ & below $0.2$ & $\le0.01$ & $\le0.001$\\
+\bottomrule
+\end{tabular}
+\caption{Estimated largest RRA bound on a fourth good near the three-good frontier. The value at $p=2$ is the uniform bound; the entries at $p=9,10$ are upper bounds from Proposition~\ref{prop:fourth-ex}; the others are numerical estimates only (saved output \texttt{outputs/margin\_scan.txt}): an entry $x$--$y$ means a positive minimum margin at $r=x$ and a negative one at $r=y$, except that the upper end $1.5$ at $p=3$ is the pairwise bound $p/(p-1)$. At $p=8$ the margin is negative at $r=0.2$, while below it the margins are of the order of the solver tolerance and change sign (negative at $r=0.001$, positive at $r=0.01$).}\label{tab:fourth}
+\end{table}
+
+Over $3\le p\le8$ the estimates are close to $r^*(p)\approx0.3\,(8-p)$, which suggests, numerically, a critical value $p_0$ near $8$ beyond which no fourth good fits. The failing directions all have $y_c$ close to $y_s$. When $y_c=y_s$ exactly, goods $s$ and $c$ act as one composite good and the three-good theorem applies; the failures come from small $\varepsilon=y_c-y_s$. We have no closed form for $r^*(p)$, and no proof of uniqueness below the estimated thresholds.
+
+The configurations of Proposition~\ref{prop:fourth-ex} were found with the same linear program and a primal search; those search programs are not published, and the proposition rests only on the exact data and the exact check.
+
+\section*{Appendix B: four goods: uniqueness near the pairwise frontier}
+Theorem~\ref{thm:many} holds for every number of goods. With exactly four goods more can be proved, by a computer-assisted version of the companion paper's three-good certificate. This appendix states what has been proved, how, and what remains open. Throughout, $n=4$, the goods are $s,a,b,c$, $R_g\in(0,\infty]$ bounds the RRA of every component for good $g$, $s$ is a good with the largest bound, and $\mathrm{pw}(p)=p/(p-1)$.
+
+\begin{proposition}[Four goods near the pairwise frontier; computer-assisted]\label{prop:near}
+Let $n=4$ and suppose Assumption~\ref{A1} holds. Each of the following conditions implies that at every equilibrium $\det\hat K>0$, so that every equilibrium is regular with index $+1$ and the equilibrium is unique.
+\begin{itemize}
+\item[(a)] $2<R_s\le 9391/2500\ (\approx3.7564)$ and $1/R_s+0.99/R_h\ge1$, that is $R_h\le0.99\,\mathrm{pw}(R_s)$, for every $h\neq s$.
+\item[(b)] $R_s\le6$ and $R_h\le1.191$ for every $h\neq s$.
+\end{itemize}
+The proof reduces the claim, by Lemma~\ref{lem:nearcert} and Steps~1 to~3 below, to finitely many cell certificates, which are checked in exact rational arithmetic by \prog{four_goods_near/check_staircase.py} (part (a)) and \prog{four_goods_near/check_box.py} (part (b)) on the data in \prog{data/four_goods_near/}; saved outputs \prog{outputs/check_staircase.txt} and \prog{outputs/check_box.txt}.
+\end{proposition}
+
+Part (b) contains the condition of part (a) for $5.926\le R_s\le6$, since there $0.99\,\mathrm{pw}(R_s)\le1.191$. Part (b) is also a consequence of Proposition~\ref{prop:four}(a) of Appendix~C, which covers $(6,1.19148,1.19148,1.19148)$; we keep it because it uses a different certificate (cones and semidefinite decompositions instead of Bernstein cells). Table~\ref{tab:near} compares the proved bounds with Theorem~\ref{thm:many}, with the lower bounds of Appendix~C and with the companion paper's certified four-good upper bounds $1.4959074$ ($p=3$) and $1.1914903$ ($p=6$), which lie about $2\times10^{-6}$ above the thresholds of its family of limit configurations. At $p=6$, part~(b) is within $0.05$ percent of that upper bound. So in a statement of the form $1/R_s+\gamma/R_h\ge1$ for all $R_s$, the constant $\gamma$ cannot exceed $1.1914903/1.2<0.9930$ (and about $0.992$ if the uncertified family values near $p=10$ are used).
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+$p$ & $3$ & $3.7564$ & $6$ \\
+\midrule
+pairwise $\mathrm{pw}(p)$ & $3/2$ & $1.3628$ & $6/5$\\
+four goods, upper bound (companion paper) & $1.49591$ & & $1.19150$\\
+four goods, lower bound (Appendix~C) & $1.4958$ & & $1.19148$\\
+four goods, Proposition~\ref{prop:near} & $1.485$ & $1.3491$ & $1.191$\\
+any number of goods, $q_\infty(p)$ (Theorem~\ref{thm:many}) & $1.4354$ & $1.2965$ & $1.1458$\\
+\bottomrule
+\end{tabular}
+\caption{Bounds on the RRA of the three other goods, given bound $p$ on good $s$, with four goods. The row of Proposition~\ref{prop:near} is part (a) for $p\le3.7564$ and part (b) for $p=6$. Upper bounds are rounded up and lower bounds down.}\label{tab:near}
+\end{table}
+
+\paragraph{What is not proved.} The condition $1/R_s+0.99/R_h\ge1$ for $3.7564<R_s<5.926$ and for $R_s>6$ is not covered by Proposition~\ref{prop:near}. From about $R_s=44.9$ on, $q_\infty(R_s)\ge0.99\,\mathrm{pw}(R_s)$ (computed by \prog{bregman_bound/kappa_values.py}), so Theorem~\ref{thm:many} covers the condition there; above $100$ it also follows from the companion paper's theorem with one unrestricted good, since $0.99\,\mathrm{pw}(100)=1$. So the condition remains open for $3.7564<R_s<5.926$ and for $6<R_s<44.9$. The search was not continued beyond these points. We have no closed form for the four-good frontier, nothing beyond Theorem~\ref{thm:many} for five or more goods, and no stability result for four goods.
+
+\subsection*{Proof}
+\emph{Step 1: boxes.} The conclusion for bounds $R$ implies it for every smaller bound vector, since the RRA conditions are upper bounds. For (a) we use $60$ exact rational points $(p_j,q_j)$ with
+\[
+p_{-1}:=2<p_0<\dots<p_{59}=9391/2500,\qquad q_j\ \ge\ 0.99\,\mathrm{pw}(p_{j-1}),
+\]
+starting from $(p_0,q_0)=(10081/5000,\,99/50)$. If $R_s\in(p_{j-1},p_j]$ then $R_h\le0.99\,\mathrm{pw}(R_s)<0.99\,\mathrm{pw}(p_{j-1})\le q_j$, because $\mathrm{pw}$ is decreasing. So (a) follows from the conclusion for the $60$ bound vectors $(p_j,q_j,q_j,q_j)$, and (b) is the single bound vector $(6,1.191,1.191,1.191)$. It remains to treat a bound vector $R=(p,q,q,q)$ with $p\ge2$ and $1<q<\mathrm{pw}(p)$.
+
+\emph{Step 2: a per-agent certificate.} For a single-good endowment $\theta_i=\delta_k$ and $S\subseteq\{m\neq k\}$, let $G_{k,S}$ be the right side of~\eqref{eq:F} with $r_m=R_m$ for $m\in S$ and $r_m=0$ otherwise (it does not depend on $r_k$); there are $4\cdot2^3=32$ such forms. Homogenized with $\sigma=\sum_gW_g$,
+\[
+G_{k,S}(W)=\sigma\sum_gW_gz_gy_g-(z\cdot W)(U\cdot y)+\sigma\,c\cdot(W-U),\qquad U=W\circ(\one-r)+\Big(\sum_mr_mW_m\Big)\delta_k ,
+\]
+a quadratic form in $W\in\mathbb R^4_+$ that equals~\eqref{eq:F} on the simplex. Let $V(W)=\sigma\sum_gW_gy_g^2-(y\cdot W)^2$, which equals $\mathrm{Var}_w(y)$ on the simplex.
+
+\begin{lemma}\label{lem:nearcert}
+Suppose that for every nonconstant $y\in\mathbb R^4$ there are $z,c\in\mathbb R^4$ and $\varepsilon>0$ with $G_{k,S}(W)-\varepsilon V(W)\ge0$ for all $W\in\mathbb R^4_+$ and all $32$ pairs $(k,S)$. Then $\det\hat K>0$ at every equilibrium configuration with RRA bounds $R$.
+\end{lemma}
+\begin{proof}
+$F_i/A_i-\varepsilon\,\mathrm{Var}_{w_i}(y)$ is affine in $\theta_i$ and separately affine in each $r_{im}\in(0,R_m]$, and the variance term depends on neither, so it is nonnegative because it is nonnegative at the vertices. Hence $F_i\ge\varepsilon A_i\mathrm{Var}_{w_i}(y)>0$ for every agent, since $w_i$ is in the open simplex and $y$ is nonconstant, and $z^\top Ky=\sum_iF_i>0$. So $Ky\neq0$ for every nonconstant $y$, and $\hat K$ is nonsingular, because the numeraire row of $K$ is redundant at an equilibrium. The deformation $r_{ig}(\tau)=\tau r_{ig}+(1-\tau)$, $\tau\in[0,1]$, keeps every $T_i$ and so keeps markets clear, and it respects the bounds because $p,q\ge1$. At $\tau=0$ all RRA equal $1$ and the argument of the companion paper's theorem with one unrestricted good (its Theorem~11) gives $\det\hat K>0$. By continuity, $\det\hat K>0$ at $\tau=1$.
+\end{proof}
+The term $\varepsilon V$ makes every agent's contribution positive, so no argument about who owns which good is needed.
+
+\emph{Step 3: directions and cells.} Since $K\one=0$ and $K(-y)=-Ky$, we may shift $y$ to $\min_gy_g=0$ and replace $y$ by $\max_gy_g\,\one-y$. The three goods $a,b,c$ share one bound, so the set of $32$ forms is invariant under permuting them. Hence it suffices to treat two cones, written in coordinates $(y_s,y_a,y_b,y_c)$ with $y_c=0$: $y_s\ge y_a\ge y_b\ge0$, spanned by $(1,0,0,0)$, $(1,1,0,0)$, $(1,1,1,0)$; and $y_a\ge y_s\ge y_b\ge0$, spanned by $(0,1,0,0)$, $(1,1,0,0)$, $(1,1,1,0)$. If $s$ is third or last in the order of $y$, the reflection makes it second or first. Every nonzero $y$ in either cone is nonconstant. Each cone is split by repeated bisection of the longest edge into simplicial cells $y=Yd$, $d\in\mathbb R^3_+$, with dyadic rational rays. On a cell we take $z=Zd$ linear in $d$, $c_g=d^\top C_gd$ quadratic, and $c_c=0$. Then $G_{k,S}-\varepsilon V$ is quadratic in $d$ and in $W$, and the hypothesis of Lemma~\ref{lem:nearcert} holds on the cell if
+\[
+G_{k,S}-\varepsilon V=(d\otimes W)^\top P_{k,S}(d\otimes W)+\sum_{j<l}d_jd_l\,W^\top P^{jl}_{k,S}W+N_{k,S}
+\]
+for each $(k,S)$, with $P_{k,S}$ and every $P^{jl}_{k,S}$ positive semidefinite and $N_{k,S}$ a polynomial with nonnegative coefficients in the monomials $d_jd_lW_gW_h$, since all three terms are nonnegative for $d\ge0$, $W\ge0$. ($P_{k,S}$ is indexed by a subset of the pairs (ray, good); the choice of subset and the ties imposed on $C$ only guide the search and play no role in the check.)
+
+\emph{Step 4: search and exact check.} For each bound vector, a semidefinite program on each cell maximized $\varepsilon$ subject to the identity above for all $32$ forms, and cells where it failed were bisected; this search is not published, and the proof uses only its stored output. The stored certificate of a cell consists of the rays, the numerical $(Z,C)$, $\varepsilon$, the Gram matrices $P$ rounded to multiples of $2^{-36}$ and the matrices $P^{jl}$ as exact positive semidefinite rationals (a rounded $LDL^\top$ factorization with entries that are multiples of $2^{-40}$). The exact check rebuilds the coefficients of $G_{k,S}$ and $V$ from~\eqref{eq:flow}; rounds $(Z,C)$ to rationals and projects them exactly onto the constraints that the solver met with equality; absorbs the small residuals of the monomials covered by $P$ into $P$ and checks $P$ positive definite by exact pivots; and computes every coefficient of $N_{k,S}$ exactly as the remainder of the identity and checks that it is nonnegative. It also checks that a cell carries all $32$ forms, that each bound vector's cells are exactly the leaves of a bisection tree of the two cones, and the staircase inequalities of Step~1. Floating point is used only to decide which constraints are treated as tight; every conclusion is exact.
+
+All $60$ staircase points pass, with $2{,}687$ cells in total (from $2$ to $103$ per point; the exact check of all of them took about $100$ minutes with four processes), and so does the box of part (b), with $176$ cells. This proves Proposition~\ref{prop:near}. \prog{four_goods_near/coefficient_test.py} compares the coefficient formulas with the Jacobian formula on random agents, and \prog{four_goods_near/perturbation_test.py} shows that the check rejects a perturbed certificate, a larger $p$ or $q$ and an inflated $\varepsilon$. \qed
+
+\paragraph{Cost near the frontier.} The number of cells grows as the box approaches the four-good frontier. At $p=6$ the box $q=1.188$ needs $62$ cells and $q=1.191$ needs $176$ (both checked by \prog{four_goods_near/check_box.py}), while $q=1.192$ lies above the certified upper bound $1.1914903$, where no certificate can exist. So the method gets close to the frontier, but locating it exactly would need a different idea.
+
+\section*{Appendix C: four goods: the frontier at $p=3$ and $p=6$}
+This appendix concerns four goods. Good $s$ has RRA at most $p$ and goods $1,2,3$ have RRA at most $q$ (the companion paper calls the special good $0$). Let $q_4(p)$ be the four-good frontier of Section~\ref{sec:sharp}: the supremum of the $q$ such that every equilibrium configuration with these bounds has index $+1$. Theorem~\ref{thm:many} and the pairwise condition give
+\[
+q_\infty(p)\ \le\ q_4(p)\ \le\ \frac p{p-1},
+\]
+which at $p=3$ is the interval $[1.4354,\,1.5]$. Here we bracket $q_4(p)$ to within about $10^{-4}$ at $p=3$ and $10^{-5}$ at $p=6$.
+
+\begin{proposition}[Four goods at $p=3$ and $p=6$; computer-assisted]\label{prop:four}
+\begin{enumerate}
+\item[(a)] Every four-good economy satisfying Assumption~\ref{A1} in which every component for one good has RRA at most $3$ and every component for the other three goods has RRA at most $1.4958$ has a unique equilibrium, which is regular with index $+1$. The same holds with $6$ and $1.19148$ in place of $3$ and $1.4958$.
+\item[(b)] Some four-good economy with bounds $(3,q,q,q)$, $q=1.4959073158$, has at least three equilibria, and so does one with bounds $(6,q,q,q)$, $q=1.1914902009$.
+\end{enumerate}
+Hence
+\[
+1.4958\le q_4(3)<1.4959073158,\qquad 1.19148\le q_4(6)<1.1914902009 .
+\]
+Part (a) is reduced to a finite computation in Proposition~\ref{prop:four-lower}, which is checked in exact rational arithmetic by \prog{four_goods_bounds/check_cover.py} on the certificate files in \prog{data/four_goods_bounds/}; part (b) is the companion paper's result.
+\end{proposition}
+
+Part~(a) is new and is Proposition~\ref{prop:four-lower}; part~(b) is restated, with its proof, as Proposition~\ref{prop:four-upper}. Both brackets contain the threshold $q_{\mathrm{fam}}(p)$ of the companion paper's family of limit configurations, about $1.4959053$ and $1.1914882$, so at these two values of $p$ that family is extremal up to $1.1\times10^{-4}$ and $1.1\times10^{-5}$. The four-good frontier therefore sits between $0.27$ and $0.28$ percent inside the pairwise frontier at $p=3$ and between $0.709$ and $0.710$ percent at $p=6$, while the many-goods limit $q_\infty$ sits $4.3$ and $4.5$ percent inside it: most of the fall from three goods to the limit happens after the fourth good.
+
+\subsection*{The family of limit configurations and the upper bounds}
+The family is the one of the companion paper (its Section~6). Agent type $A$ is endowed with good $s$ and buys goods $2,3$ at RRA $q$ with weights $(\alpha,1-\alpha)$. Type $B$ is endowed with $s$ and buys goods $1,3$ with weights $(\beta,1-\beta)$. Type $C$ is endowed with good $2$ and buys $s$ at RRA $p$ and good $1$ at RRA $q$ with weights $(\gamma,1-\gamma)$. Types $D_g$, $g=1,2,3$, are endowed with good $g$, spend a share $\varepsilon\to0$ of their budget on $s$ at RRA $p$ and the rest on good $g$. Market clearing fixes the masses of the $D_g$, and $\det\hat K$ becomes an explicit function of the masses $m_A,m_B$ ($m_C=1-m_A-m_B$) and of $(\alpha,\beta,\gamma,p,q)$. The companion paper defines $q_{\mathrm{fam}}(p)$ as the value of $q$ at which the critical-point equations of $\det\hat K$ in these five variables have a solution with value $0$, and computes it by Newton's method in high-precision arithmetic, with a positive definite Hessian at the solution; the minimizer is a local one. The following values are taken from that computation (its Section~6 and the saved output of its family computation); they are numerical, not certified.
+
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$p$ & $2.5$ & $3$ & $4$ & $5$ & $6$ & $10$ & $20$\\
+\midrule
+$p/(p-1)$ & $5/3$ & $3/2$ & $4/3$ & $5/4$ & $6/5$ & $10/9$ & $20/19$\\
+$q_{\mathrm{fam}}(p)$, about & $1.66475$ & $1.49591$ & $1.32661$ & $1.24205$ & $1.19149$ & $1.10251$ & $1.04571$\\
+gap (percent), about & $0.11$ & $0.27$ & $0.50$ & $0.64$ & $0.71$ & $0.77$ & $0.66$\\
+$q_\infty(p)$ & $1.6148$ & $1.4354$ & $1.2679$ & $1.1901$ & $1.1458$ & $1.0732$ & $1.0313$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In that computation the gap to the pairwise frontier is largest, about $0.77$ percent, for $p$ between $9$ and $10$, and it shrinks roughly like $(p-2)^2$ as $p\downarrow2$ (about $0.027$ percent at $p=2.2$ and $0.008$ percent at $p=2.1$). At the critical points that the companion paper reports for $p=3,4,6$ (its Appendix~C), $\alpha+\beta=1$ to the $14$ digits given. The companion paper also reports that for $p=3,4,6$ the value $q_{\mathrm{fam}}(p)$, recomputed to $110$ digits, is a root to that precision of an irreducible integer polynomial of degree~$9$, found by an integer-relation search; for $p=3$ it is
+\[
+2048q^9-9984q^8+5409q^7+27520q^6-21114q^5-35856q^4+28440q^3+13338q^2-5994q-3888 .
+\]
+These are numerical identifications, not proofs.
+
+\begin{proposition}[The companion paper's upper bounds]\label{prop:four-upper}
+$q_4(3)<1.4959073158$ and $q_4(6)<1.1914902009$. For each of these two bound vectors, some economy with CRRA components has at least three equilibria.
+\end{proposition}
+
+\begin{proof}
+This is the companion paper's certified bound (its Section~6 and Appendix~C, Construction~I); we recall the construction. At $(p,q_c)=(3,\,1.4959073158)$ and $(6,\,1.1914902009)$ (each $q_{\mathrm{fam}}(p)+2\times10^{-6}$, rounded to ten decimals), the family's critical parameters, rounded to $14$ significant digits, are used for fully interior agents: every consumption share that is $0$ in the limit is set to $\varepsilon=10^{-7}$ (or $\varepsilon^2$ in the $D_g$), every RRA that is $0$ in the limit is set to $\eta=10^{-14}$, and the masses of the $D_g$ solve market clearing exactly. All data are rational, every share and RRA is positive and within the bounds, $\sum_iT_i=0$ holds exactly, and exact arithmetic gives $\det\hat K=-2.2655\times10^{-10}$ and $-1.4491\times10^{-10}$, respectively. By the CRRA realization each is an economy with a regular equilibrium of index $-1$, and by the companion paper's Lemma~2 a nearby regular economy with these bounds has at least three equilibria. For the strict inequalities: multiplying every RRA on goods $1,2,3$ by $1-\delta$ at fixed expenditures keeps every $T_i$, hence market clearing, and for small $\delta>0$ keeps $\det\hat K<0$ by continuity; the resulting configuration has bounds below $q_c$, so $q_4(p)<q_c$.
+\end{proof}
+
+The interior perturbation of the $D_g$ types must be $o(\varepsilon)$, since their masses are of order $1/\varepsilon$; the companion paper discusses this scaling. The same construction gives $q^*(4,n)<1.3266116$ in the companion paper.
+
+\subsection*{The lower bounds}
+\begin{proposition}[Lower bounds; computer-assisted]\label{prop:four-lower}
+Let $R=(p,q,q,q)$ with $(p,q)=(3,\,7479/5000)$ or $(6,\,29787/25000)$. For every nonconstant $y\in\mathbb R^4$ there is a pair $(z,c)$, given on each cell of a finite cover of the directions by polynomials with rational coefficients in the cell coordinates, such that every four-good equilibrium configuration with $r_i\in(0,R]$ for all $i$ has $z^\top Ky>0$. Consequently every such configuration has $\det\hat K>0$, and part~(a) of Proposition~\ref{prop:four} holds. The finite computation is checked in exact rational arithmetic by \prog{four_goods_bounds/check_cover.py}; at $p=3$ it rests on \prog{data/four_goods_bounds/cover_p3.json.gz} and \prog{chart_p3_C1.json.gz} to \prog{chart_p3_C4.json.gz}, at $p=6$ on \prog{cover_p6.json.gz} and \prog{chart_p6_C2.json.gz} to \prog{chart_p6_C4.json.gz}. Saved outputs: \prog{outputs/check_cover_p6.txt} and \prog{outputs/check_cover_p3.txt} (all cells at $p=6$ and at $p=3$).
+\end{proposition}
+
+The proof has a computer-assisted part, which checks the certificates, and a short argument that turns them into $\det\hat K>0$. We first describe the reductions that make the computation finite.
+
+\paragraph{Directions.} The statement $Ky\neq0$ is invariant under $y\mapsto\lambda y+\mu\one$ ($\lambda\neq0$), because $K\one=0$, and under permutations of goods $1,2,3$. Every nonconstant $y$ is therefore equivalent to a point of one of two triangles:
+\begin{itemize}
+\item $D_1$: $y=(1,a,b,0)$ with $1\ge a\ge b\ge0$, where $s$ is extreme (flip $y\mapsto\one-y$ if $y_s$ is the minimum);
+\item $D_2$: $y=(t,1,u,0)$ with $0\le u\le t\le1$, where $s$ lies between goods $1$ and $2$ (the case $u>t$ maps to $u<t$ by $y\mapsto\one-y$ and swapping goods $1$ and $3$).
+\end{itemize}
+
+\paragraph{Agents.} For a certificate $(z,c)$, $F_i/A_i$ is affine in $\theta_i$ and multi-affine in $r_i$, so
+\[
+\frac{F_i}{A_i}=\sum_k\theta_{ik}\sum_{S}\lambda_S(r_i)\,G_{k,S}(w_i),\qquad \lambda_S(r)=\prod_{m\in S}\frac{r_m}{R_m}\prod_{m\notin S\cup\{k\}}\Big(1-\frac{r_m}{R_m}\Big)\ \ge0,
+\]
+where $G_{k,S}$ is~\eqref{eq:F} with home good $k$, $r_m=R_m$ for $m\in S$ and $r_m=0$ for $m\notin S\cup\{k\}$. There are $32$ such vertex forms. Each is $G_{k,S}(w)=(\one\cdot w)(w\cdot\alpha)-(w\cdot z)(w\cdot\beta)$ for vectors $\alpha,\beta$ that depend on $(y,z,c)$, so on the simplex it is affine on every slice $\{w\cdot z=\zeta\}$ and its minimum is attained on an edge of the simplex. Put $m_{k,S}(w)=(\one\cdot w)\sum_{g\in S}w_g(y_g-y_k)^2$, which has the same form. Then $G_{k,S}-t\,m_{k,S}\ge0$ on the simplex if and only if all six $2\times2$ principal submatrices of its symmetric matrix are copositive. If this holds with $t>0$ for all $(k,S)$, then, since $\lambda_{\mathrm{all}}(r)>0$ for $r\in(0,R]$,
+\[
+F_i\ \ge\ t\,A_i\sum_k\theta_{ik}\,\lambda_{\mathrm{all}}(r_i)\sum_{g\neq k}w_{ig}(y_g-y_k)^2\ >\ 0
+\]
+for every agent with $w_i$ in the open simplex, so $z^\top Ky=\sum_iF_i>0$. Both identities in this paragraph are checked symbolically by \prog{four_goods_bounds/form_identities.py}.
+
+\paragraph{Cells.} We cover $D_1\cup D_2$ by triangles with rational vertices, obtained by repeated midpoint subdivision. On a triangle, $y$ is affine in the barycentric coordinates $\lambda$, $z(\lambda)$ is a Bernstein polynomial of low degree and $c(\lambda)$ is parametrized so that its differences vanish to the right order where two coordinates of $y$ tie. Every Bernstein coefficient of the matrix polynomial $G_{k,S}-t\,m_{k,S}$ is computed exactly. Because the Bernstein basis is nonnegative on the triangle, copositivity of all $2\times2$ blocks of all coefficients proves $G_{k,S}-t\,m_{k,S}\ge0$ for every $y$ in the triangle. Near the singular directions $(1,0,0,0)$, $(1,1,1,0)$ and their images, a certificate must depend on the ratio of two small coordinate differences. There we use blow-up charts. For example, near $y=(1,1,1,0)$ in $D_2$ we set $(t,u)=(1-\rho\sigma,\,1-\rho)$ with $(\rho,\sigma)\in[0,1/32]\times[0,1]$, so that $y$ is quadratic in the cell coordinates.
+
+\paragraph{Search and check.} The certificates were found by semidefinite programming, with each $2\times2$ block rescaled by a positive diagonal congruence (which preserves copositivity), and then rounded to dyadic rationals; the search is not published, and the proof uses only the rounded certificates and an exact check in rational arithmetic. The verifier reads only the certificate files and imports no solver. For every cell, it
+\begin{itemize}
+\item recomputes the Bernstein coefficients and compares them with a direct evaluation of all $32$ forms at a unisolvent lattice of the cell (both sides are polynomials of degree at most $D=\max(d_z+d_y,2d_y)$ plus the degree of the $c$-parametrization, where $d_z$ and $d_y$ are the degrees of $z$ and $y$ in the cell coordinates, so equality on the lattice gives equality on the cell);
+\item checks $t>0$ and the copositivity of every $2\times2$ block, which for $\begin{pmatrix}a&b\\b&d\end{pmatrix}$ means $a,d\ge0$ and either $b\ge0$ or $b^2\le ad$;
+\item checks that the cells partition both triangles and each chart, and that every uncertified leaf of the triangles lies inside the image of a certified chart (the chart images are triangles, so checking the leaf's vertices suffices).
+\end{itemize}
+A floating-point number anywhere aborts the check.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$(p,q)$ & triangle cells & chart cells & total & result\\
+\midrule
+$(3,\ 7479/5000=1.4958)$ & $4954$ & $2+134+68+236$ & $5394$ & $0$ failures, $0$ gaps\\
+$(6,\ 29787/25000=1.19148)$ & $734$ & $128+128+128$ & $1118$ & $0$ failures, $0$ gaps\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent At $p=6$ the smallest certified margins, about $2\times10^{-7}$, lie in $D_2$ just below the line $u=t$, with $t$ between about $0.82$ and $0.85$, and at $p=3$, about $4\times10^{-8}$, at $t$ about $0.81$ (\prog{outputs/check_cover_p6.txt}, \prog{outputs/check_cover_p3.txt}). Two controls show that the check is not vacuous (\prog{four_goods_bounds/rejection_test.py}). Re-evaluated at $q=3/2$, $16$ randomly chosen certificates of the $p=3$ chart near $(1,1,1,0)$ in $D_2$ all fail, and at $q=6/5$, $40$ randomly chosen $p=6$ certificates all fail, while the same cells pass at the certified $q$. At $p=6$ and $q=1.1914903$, the companion paper's certified upper bound, where no cover can exist, $471$ of the $1118$ stored certificates fail.
+
+\begin{proof}[Proof of Proposition~\ref{prop:four-lower}]
+The computation gives, for every nonconstant $y$, a certificate with $z^\top Ky>0$ for every equilibrium configuration with $r_i\in(0,R]$, so $Ky\neq0$.
+
+\emph{Nonsingularity.} Suppose $\hat K\hat y=0$ for some $\hat y\ne0$. Put $y=(0,\hat y)$, numeraire first. Then $(Ky)_g=0$ for every $g$ other than the numeraire, and $(Ky)_{\text{num}}=0$ because $\one^\top K=\sum_iT_i^\top=0$ at an equilibrium. So $Ky=0$ with $y$ nonconstant, a contradiction. Hence $\det\hat K\neq0$.
+
+\emph{Sign.} Deform the configuration by $r_{ig}(\tau)=\tau r_{ig}+(1-\tau)$, $\tau\in[0,1]$, keeping expenditures and endowments fixed. The $T_i$ do not depend on $r$, so markets still clear, and $a_i(\tau)=e_i/r_i(\tau)$ stays positive and continuous. Since every bound is at least $1$, $0<r_{ig}(\tau)\le\max\{r_{ig},1\}\le R_g$. So each deformed configuration has $r_i(\tau)\in(0,R]$; it lies inside the box, not at its vertices, which is why the certificates must cover all of $(0,R]$. Hence $\det\hat K(\tau)\neq0$ for every $\tau$. At $\tau=0$ every RRA equals $1$, so $K_i=A_i[\mathrm{diag}(w_i)-w_i\theta_i^\top]$. The off-diagonal entries of $K$ are nonpositive, its column sums vanish, and with $s$ as numeraire each column $h$ of $\hat K$ has the strictly positive sum $-K_{sh}=\sum_iA_iw_{is}\theta_{ih}$ (every good is owned, and $w_{is}>0$). So $\hat K(0)$ is strictly diagonally dominant by columns with positive diagonal, and $\det\hat K(0)>0$; this is the argument of the companion paper's one-unrestricted-good theorem (its Theorem~11). By continuity, $\det\hat K(1)>0$.
+
+Every equilibrium of an economy as in Proposition~\ref{prop:four}(a) gives such a configuration, so every equilibrium is regular with index $+1$, and since the indices sum to $+1$, the equilibrium is unique. Bounds below $(p,q,q,q)$ define a subset of the box (a bound below $1$ may be replaced by $1$), so they are covered too.
+\end{proof}
+
+\paragraph{What the computation does not show.} It certifies one box for each of $p=3$ and $p=6$, not the curve $q_4(p)$ for all $p$. A search at $p=3$ and $q=1.4959$ was not completed in the computing time allowed. The reductions above (directions, vertex forms, edge reduction, Bernstein enclosure, chart coverage) are proved by hand; the code checks the finite conditions they reduce to. The trusted code is small: the vertex forms, which are checked symbolically against~\eqref{eq:flow}; the Bernstein routines, which are checked against direct evaluation in every cell; the $2\times2$ copositivity test; and the partition and coverage tests.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of Claude Fable~5.2 (Anthropic) inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the theorems, the certificates, the examples and the first version of the text and programs were obtained with Claude Fable~5.2; separate checks, also made with Claude Fable~5.2, went through the proofs, reran the programs, recomputed the exact data, searched for earlier work and led to corrections (corrected credits to earlier work, including the identification of the constant $\kappa(p)$ as a known symmetry coefficient and the logarithmic-norm reading of the certificate; corrected cross-references to the companion paper; proofs that the frontier equation has a single relevant root, of the shape of the bound and of the convergence of the uniqueness frontier; claims and numbers in the appendices cut back to what the exact examples and saved outputs show, with the companion paper's upper bounds credited to it; and the exact data of the examples as JSON files with programs that check them). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to separate AI-assisted checks of the arguments, with corrections where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Proved in the text: Theorems~\ref{thm:breg}, \ref{thm:many} and~\ref{thm:limit}, Lemmas~\ref{lem:origin}, \ref{lem:kappa}, \ref{lem:real}, \ref{lem:merge}, \ref{lem:dual}, \ref{lem:apriori}, \ref{lem:cone}, \ref{lem:mono}, \ref{lem:split} and~\ref{lem:nearcert}, Corollary~\ref{cor:P}, Propositions~\ref{prop:limit}, \ref{prop:power} and~\ref{prop:qstar}, and Remarks~\ref{rem:quad} to~\ref{rem:fourth} (Remark~\ref{rem:shape} quotes the bound $\kappa(p)>1/(2p)$ of Nilsson and Giselsson, 2025; the last sentences of Remark~\ref{rem:tight} and the remark on Appendix~A's examples describe computations); the algebra of Sections~2 to~4 is also checked symbolically by \prog{bregman_bound/bregman_identities.py}, and the numbers derived from $\kappa(p)$ are computed in $50$-digit arithmetic by \prog{bregman_bound/kappa_values.py}. Computer-assisted, with exact rational arithmetic: Proposition~\ref{prop:19} and the $23$-, $17$- and $20$-good configurations of Section~\ref{sec:sharp} (\prog{finitely_many_goods/check_many_good_examples.py}); Proposition~\ref{prop:fourth-ex} (\prog{fourth_good/check_fourth_good_examples.py}); Proposition~\ref{prop:near} (\prog{four_goods_near/check_staircase.py}, \prog{four_goods_near/check_box.py}); Proposition~\ref{prop:four-lower} and part~(a) of Proposition~\ref{prop:four} (\prog{four_goods_bounds/check_cover.py}, with the symbolic identities of \prog{four_goods_bounds/form_identities.py}). Every one of these checks was run in full for this version from the published data files; the exact data of Propositions~\ref{prop:19} and~\ref{prop:fourth-ex} were rebuilt from printed search outputs as described in Section~\ref{sec:sharp} and Appendix~A, and those of the $23$-, $17$- and $20$-good configurations are the stored exact data of the search. Quoted from the companion paper and not proved here: Proposition~\ref{prop:four-upper} (except the strict inequality, proved in its last two sentences) and part~(b) of Proposition~\ref{prop:four}, its Lemmas~1 to~3, Theorems~4, 5, 8, 11 and~12, Corollary~6, Propositions~10 and~13, the CRRA realization of its Appendix~C, and the values of its family of limit configurations (the table of Appendix~C, $\alpha+\beta=1$ and the degree-$9$ polynomials, all high-precision numerical values there); quoted from other works: the index theorem (Dierker, 1972; Varian, 1975), the characterization of P-matrices (Fiedler and Pt\'ak, 1962; Gale and Nikaido, 1965), Motzkin's transposition theorem, the Schauder--Tychonoff theorem, the description of logarithmic norms through the duality map (Söderlind, 2006), and the results of Nilsson and Giselsson (2025) on the symmetry coefficient. Computed in floating point only, with no statement resting on them: the linear-programming thresholds of Section~\ref{sec:sharp} (saved logs of searches that are not published, \prog{outputs/lp_threshold_logs.txt}), including the sign of $\det\hat K$ at $\varepsilon=10^{-7}$ for the agent types of Proposition~\ref{prop:19}; the network thresholds and flow shares of Section~\ref{sec:limit} (\prog{many_goods_limit/network_thresholds.py}); the estimates of Table~\ref{tab:fourth} (\prog{fourth_good/margin_scan.py}); the value $p\approx44.9$ in Appendix~B; and the location of the smallest margins in Appendix~C. Open: $q_n(p)$ and $q^*(p,n)$ for fixed $n\ge4$, except the two brackets of Appendix~C; $r^*(p)$, and whether $r^*(p)=0$ for $p\ge9$; the four-good condition of Appendix~B for $3.7564<R_s<5.926$ and $6<R_s<44.9$; whether the companion paper's family is extremal; the best potential $\Phi$ for several curved goods.
+
+\textbf{Earlier work:} The gross-substitutes results are due to Arrow and Hurwicz (1958), Arrow, Block and Hurwicz (1959), Dana (1993) and Hens and Loeffler (1995); connectedness of the equilibrium set for CES utilities with RRA in $(1,2]$ to Codenotti, McCune, Penumatcha and Varadarajan (2005); two-good examples with three equilibria to Gjerstad (1996) and Toda and Walsh (2017); the uniform bound, the two- and three-good frontiers, the failure of the pairwise condition with four goods and the certified four-good upper bounds to the companion paper (Atashbar, 2026). The symmetry coefficient was introduced by Bauschke, Bolte and Teboulle (2017), and for power functions Nilsson and Giselsson (2025) give its values in radicals at $p=3,4,6,8,10$ (the value at $p=4$ was known earlier, as they record), the polynomial characterization of the minimizer, the bound $\kappa(p)>1/(2p)$ and the asymptotics $\kappa(p)\sim1/(2p)$. Logarithmic norms are standard (Söderlind, 2006). Bregman divergences appear in the analysis of t\^atonnement in Fisher markets (Cheung, Cole and Devanur, 2020). What this paper adds: the agent-by-agent Bregman certificate for the index of every equilibrium; the use of the symmetry coefficient for it, with the form $\cosh(Pv)=P\cosh v$ of its equation and the condition~\eqref{eq:frontier}; the many-goods bound and its sharpness in the limit, for the index frontier and for the uniqueness frontier; and the four-good results of Appendices~A to~C. The companion paper was read in full in its published version~1.0, and Codenotti, McCune, Penumatcha and Varadarajan (2005) in an author's version of the conference paper. Nilsson and Giselsson (2025) was read in its arXiv HTML version~1 (Sections~1 to~4 and part of Appendix~A); Bauschke, Bolte and Teboulle (2017) is known to us only through the account of Nilsson and Giselsson; Söderlind (2006) and Cheung, Cole and Devanur (2020) only through their publisher or bibliographic records, and Wang (2026) only through its abstract. Gjerstad (1996), Toda and Walsh (2017), Arrow and Hurwicz (1958), Arrow, Block and Hurwicz (1959), Dana (1993), Hens and Loeffler (1995), Dierker (1972) and Varian (1975) are cited as in the companion paper. Bregman (1967), Fiedler and Pt\'ak (1962) and Gale and Nikaido (1965) are cited for standard results and were not reopened.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python~3.11 and are at \url{https://github.com/tatashbar/many-goods-curvature-bound}, in the folder \texttt{code}; each is run from the repository root with \texttt{python3 -I -B code/<folder>/<name>.py} and needs some of \texttt{numpy}, \texttt{scipy}, \texttt{sympy} and \texttt{mpmath}; the exact rational checks of the examples and certificates use only the Python standard library and \texttt{numpy}, and the symbolic checks use \texttt{sympy}. \prog{bregman_bound/bregman_identities.py} checks the identities of Sections~2 to~4 symbolically and \prog{bregman_bound/kappa_values.py} computes $\kappa(p)$, $q_\infty(p)$ and the numbers derived from them. \prog{finitely_many_goods/check_many_good_examples.py} checks the examples of Section~\ref{sec:sharp}. \prog{many_goods_limit/network_thresholds.py} computes the network thresholds of Section~\ref{sec:limit}. \prog{fourth_good/check_fourth_good_examples.py} checks Proposition~\ref{prop:fourth-ex}, and \prog{fourth_good/margin_scan.py} (with \prog{fourth_good/margin_lp.py}) computes Table~\ref{tab:fourth}. \prog{four_goods_near/check_staircase.py} and \prog{four_goods_near/check_box.py} check Proposition~\ref{prop:near}, with \prog{four_goods_near/coefficient_test.py} and \prog{four_goods_near/perturbation_test.py} as controls. \prog{four_goods_bounds/check_cover.py} checks Proposition~\ref{prop:four-lower}, \prog{four_goods_bounds/form_identities.py} its identities and \prog{four_goods_bounds/rejection_test.py} its controls. The data, exact rationals and certificates, are in \texttt{code/data} as JSON files (the certificate files gzip-compressed); the file \texttt{code/README.md} gives the command and run time of each program; the saved outputs are in \texttt{code/outputs}, which also holds the saved logs of the floating-point search thresholds of Section~\ref{sec:sharp}, which the published programs do not produce. The searches by which the examples and certificates were found are not published. The proofs establish the results; the programs check the computed statements.\par}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{AH58} Arrow, K.J. and Hurwicz, L. (1958). On the stability of the competitive equilibrium, I. \emph{Econometrica} 26(4), 522--552.
+\bibitem{ABH59} Arrow, K.J., Block, H.D. and Hurwicz, L. (1959). On the stability of the competitive equilibrium, II. \emph{Econometrica} 27(1), 82--109.
+\bibitem{Atashbar26} Atashbar, T. (2026). Curvature bounds for unique equilibrium with separable utilities: a uniform bound of two and sharp frontiers for two and three goods. Zenodo. \href{https://doi.org/10.5281/zenodo.25142996}{doi:10.5281/zenodo.25142996}.
+\bibitem{BBT17} Bauschke, H.H., Bolte, J. and Teboulle, M. (2017). A descent lemma beyond Lipschitz gradient continuity: first-order methods revisited and applications. \emph{Mathematics of Operations Research} 42(2), 330--348.
+\bibitem{Bregman67} Bregman, L.M. (1967). The relaxation method of finding the common point of convex sets and its application to the solution of problems in convex programming. \emph{USSR Computational Mathematics and Mathematical Physics} 7(3), 200--217.
+\bibitem{CCD20} Cheung, Y.K., Cole, R. and Devanur, N.R. (2020). Tatonnement beyond gross substitutes? Gradient descent to the rescue. \emph{Games and Economic Behavior} 123, 295--326. \href{https://doi.org/10.1016/j.geb.2019.03.014}{doi:10.1016/j.geb.2019.03.014}.
+\bibitem{CMPV} Codenotti, B., McCune, B., Penumatcha, S. and Varadarajan, K. (2005). Market equilibrium for CES exchange economies: existence, multiplicity, and computation. In \emph{FSTTCS 2005: Foundations of Software Technology and Theoretical Computer Science}, Lecture Notes in Computer Science 3821, Springer, 505--516. \href{https://doi.org/10.1007/11590156_41}{doi:10.1007/11590156\_41}.
+\bibitem{Dana93} Dana, R.-A. (1993). Existence and uniqueness of equilibria when preferences are additively separable. \emph{Econometrica} 61(4), 953--957.
+\bibitem{Dierker} Dierker, E. (1972). Two remarks on the number of equilibria of an economy. \emph{Econometrica} 40(5), 951--953.
+\bibitem{FP62} Fiedler, M. and Pt\'ak, V. (1962). On matrices with non-positive off-diagonal elements and positive principal minors. \emph{Czechoslovak Mathematical Journal} 12, 382--400.
+\bibitem{GN65} Gale, D. and Nikaido, H. (1965). The Jacobian matrix and global univalence of mappings. \emph{Mathematische Annalen} 159, 81--93.
+\bibitem{Gjerstad} Gjerstad, S. (1996). Multiple equilibria in exchange economies with homothetic, nearly identical preferences. Discussion Paper 288, Center for Economic Research, University of Minnesota.
+\bibitem{HL95} Hens, T. and Loeffler, A. (1995). Gross substitution in financial markets. \emph{Economics Letters} 49(1), 39--43.
+\bibitem{NG25} Nilsson, M. and Giselsson, P. (2025). The symmetry coefficient of positively homogeneous functions. Preprint, \href{https://arxiv.org/abs/2504.18296}{arXiv:2504.18296}.
+\bibitem{Soderlind06} S\"oderlind, G. (2006). The logarithmic norm. History and modern theory. \emph{BIT Numerical Mathematics} 46(3), 631--652. \href{https://doi.org/10.1007/s10543-006-0069-9}{doi:10.1007/s10543-006-0069-9}.
+\bibitem{TW17} Toda, A.A. and Walsh, K.J. (2017). Edgeworth box economies with multiple equilibria. \emph{Economic Theory Bulletin} 5(1), 65--80. \href{https://doi.org/10.1007/s40505-016-0102-3}{doi:10.1007/s40505-016-0102-3}.
+\bibitem{Varian} Varian, H.R. (1975). A third remark on the number of equilibria of an economy. \emph{Econometrica} 43(5--6), 985--986.
+\bibitem{Wang} Wang, X. (2026). Equilibrium stability and uniqueness with a large number of commodities and patient consumers. Preprint, \href{https://arxiv.org/abs/2605.02817}{arXiv:2605.02817}.
+\end{thebibliography}
+\end{document}

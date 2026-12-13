@@ -1,0 +1,63 @@
+formula (F), home good 0 (sum_g w_g = 1 imposed)                         holds
+flow form = Jacobian lemma, home good 0                                  holds
+formula (F), home good 1 (sum_g w_g = 1 imposed)                         holds
+flow form = Jacobian lemma, home good 1                                  holds
+formula (F), home good 2 (sum_g w_g = 1 imposed)                         holds
+flow form = Jacobian lemma, home good 2                                  holds
+formula (F), home good 3 (sum_g w_g = 1 imposed)                         holds
+flow form = Jacobian lemma, home good 3                                  holds
+p=5/2: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a, b > 0                  holds
+p=5/2: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a > 0 > -b                holds
+p=5/2: D(a,0) = P D(0,a)                                                 holds
+p=5/2: p D(-t^P, 1) = N(t)                                               holds
+p=5/2: p D(1, -t^P) = M(t)                                               holds
+p=5/2: N(t) = t^p M(1/t)                                                 holds
+p=5/2: N'M - NM' = p[P^2 t^(P-1) (1+t)^2 - (1+t^P)^2]                    holds
+p=5/2: p D(s^P,1) = P s^p - p s^P + 1                                    holds
+p=5/2: p D(1,s^P) = P - p s + s^p                                        holds
+p=5/2: P p D(s^P,1) - p D(1,s^P) = p s [1 - P s^(P-1) + (P-1) s^P]       holds
+p=3: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a, b > 0                    holds
+p=3: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a > 0 > -b                  holds
+p=3: D(a,0) = P D(0,a)                                                   holds
+p=3: p D(-t^P, 1) = N(t)                                                 holds
+p=3: p D(1, -t^P) = M(t)                                                 holds
+p=3: N(t) = t^p M(1/t)                                                   holds
+p=3: N'M - NM' = p[P^2 t^(P-1) (1+t)^2 - (1+t^P)^2]                      holds
+p=3: p D(s^P,1) = P s^p - p s^P + 1                                      holds
+p=3: p D(1,s^P) = P - p s + s^p                                          holds
+p=3: P p D(s^P,1) - p D(1,s^P) = p s [1 - P s^(P-1) + (P-1) s^P]         holds
+p=4: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a, b > 0                    holds
+p=4: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a > 0 > -b                  holds
+p=4: D(a,0) = P D(0,a)                                                   holds
+p=4: p D(-t^P, 1) = N(t)                                                 holds
+p=4: p D(1, -t^P) = M(t)                                                 holds
+p=4: N(t) = t^p M(1/t)                                                   holds
+p=4: N'M - NM' = p[P^2 t^(P-1) (1+t)^2 - (1+t^P)^2]                      holds
+p=4: p D(s^P,1) = P s^p - p s^P + 1                                      holds
+p=4: p D(1,s^P) = P - p s + s^p                                          holds
+p=4: P p D(s^P,1) - p D(1,s^P) = p s [1 - P s^(P-1) + (P-1) s^P]         holds
+p=6: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a, b > 0                    holds
+p=6: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a > 0 > -b                  holds
+p=6: D(a,0) = P D(0,a)                                                   holds
+p=6: p D(-t^P, 1) = N(t)                                                 holds
+p=6: p D(1, -t^P) = M(t)                                                 holds
+p=6: N(t) = t^p M(1/t)                                                   holds
+p=6: N'M - NM' = p[P^2 t^(P-1) (1+t)^2 - (1+t^P)^2]                      holds
+p=6: p D(s^P,1) = P s^p - p s^P + 1                                      holds
+p=6: p D(1,s^P) = P - p s + s^p                                          holds
+p=6: P p D(s^P,1) - p D(1,s^P) = p s [1 - P s^(P-1) + (P-1) s^P]         holds
+p=10: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a, b > 0                   holds
+p=10: D(a,b) + D(b,a) = (a-b)(phi(a)-phi(b)), a > 0 > -b                 holds
+p=10: D(a,0) = P D(0,a)                                                  holds
+p=10: p D(-t^P, 1) = N(t)                                                holds
+p=10: p D(1, -t^P) = M(t)                                                holds
+p=10: N(t) = t^p M(1/t)                                                  holds
+p=10: N'M - NM' = p[P^2 t^(P-1) (1+t)^2 - (1+t^P)^2]                     holds
+p=10: p D(s^P,1) = P s^p - p s^P + 1                                     holds
+p=10: p D(1,s^P) = P - p s + s^p                                         holds
+p=10: P p D(s^P,1) - p D(1,s^P) = p s [1 - P s^(P-1) + (P-1) s^P]        holds
+pq[1/p + 1/q - 1 - (1/q - 1/p)(q-1)^(p/(p-2))] = h(q-1) with P = p-1     holds
+h_k = -P - k^(e-1)[e(P-k) - k]                                           holds
+h_P = -k - k^e[1 + 2(P-k)(-log k)/(P-1)^2]                               holds
+e(P - 1/P) = (P+1)^2/P                                                   holds
+ALL IDENTITIES HOLD

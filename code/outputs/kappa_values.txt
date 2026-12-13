@@ -1,0 +1,52 @@
+Table 1 and Lemma (the other goods)
+p=2.5  kappa=0.614823553428  q_inf=1.6148236  p/(p-1)=1.66667  gap(q_inf vs pairwise)=3.111 percent  min N/M - kappa=0.0  brute-force min: negative side 0.61482428, positive side 0.666668 >= 1/P: True
+p=3    kappa=0.435420544682  q_inf=1.4354205  p/(p-1)=1.5  gap(q_inf vs pairwise)=4.305 percent  min N/M - kappa=6.68e-52  brute-force min: negative side 0.435421015, positive side 0.500034 >= 1/P: True
+p=4    kappa=0.267949192431  q_inf=1.2679492  p/(p-1)=1.33333  gap(q_inf vs pairwise)=4.904 percent  min N/M - kappa=0.0  brute-force min: negative side 0.2679492648, positive side 0.3339 >= 1/P: True
+p=5    kappa=0.190124641806  q_inf=1.1901246  p/(p-1)=1.25  gap(q_inf vs pairwise)=4.79 percent  min N/M - kappa=3.34e-52  brute-force min: negative side 0.1901246815, positive side 0.252123 >= 1/P: True
+p=6    kappa=0.14589803375  q_inf=1.145898  p/(p-1)=1.2  gap(q_inf vs pairwise)=4.508 percent  min N/M - kappa=3.34e-52  brute-force min: negative side 0.1458981057, positive side 0.204495 >= 1/P: True
+p=8    kappa=0.0981921555011  q_inf=1.0981922  p/(p-1)=1.14286  gap(q_inf vs pairwise)=3.908 percent  min N/M - kappa=-5.01e-52  brute-force min: negative side 0.09819218133, positive side 0.152893 >= 1/P: True
+p=10   kappa=0.0732889100799  q_inf=1.0732889  p/(p-1)=1.11111  gap(q_inf vs pairwise)=3.404 percent  min N/M - kappa=-3.34e-52  brute-force min: negative side 0.07328891123, positive side 0.126321 >= 1/P: True
+p=20   kappa=0.0313379295658  q_inf=1.0313379  p/(p-1)=1.05263  gap(q_inf vs pairwise)=2.023 percent  min N/M - kappa=-1.67e-52  brute-force min: negative side 0.03133792988, positive side 0.0831972 >= 1/P: True
+
+Exact values
+p=4: kappa = 2 - sqrt3 satisfies 1 - 3k = k^2 (3 - k): True ; q_inf(4) - (3 - sqrt3) = 0.0
+p=6: kappa = (7 - 3 sqrt5)/2 = ((3 - sqrt5)/2)^2: True ; satisfies 1 - 5k = k^(3/2) (5 - k): True ; q_inf(6) - (9 - 3 sqrt5)/2 = 2.67e-51
+p=6: v = log(golden ratio) solves cosh(5v) = 5 cosh v: True
+p=6: e^v = 1.61803398875 (golden ratio 1.61803398875); t* = e^(-2v) = 0.38196601; (t*)^P = 0.00813062
+p=3: kappa(3) = 0.43542054468233904782 ; (1 - sqrt2 3^(1/4) + sqrt3)/2 = 0.43542054468233904782 ; difference -1.34e-51
+kappa(p) > 1/(2p) on the table: True
+
+Shape of the bound
+p=100    (p-1) kappa = 0.526703 ; v = 0.053431 <= log(2P)/(P-1) = 0.0539619
+p=1000   (p-1) kappa = 0.503804 ; v = 0.00760754 <= log(2P)/(P-1) = 0.00761513
+p=100000 (p-1) kappa = 0.500061 ; v = 0.000122062 <= log(2P)/(P-1) = 0.000122063
+kappa strictly decreasing on p = 2.01, 2.02, ..., 22.01: True
+q_inf(2.0001) = 1.99988
+
+The two positive roots of h(k) = 1 - Pk - k^(p/(p-2)) (P - k)
+p=3   h(kappa) = -3.34e-52 ; h(1/kappa) = 2.67e-50 ; 1/kappa = 2.29663 > P = 2.0
+      on 4001 grid points q in [1, p/(p-1)]: inequality of the abstract <=> q <= q_inf(p): True
+p=4   h(kappa) = -1.67e-51 ; h(1/kappa) = -8.55e-50 ; 1/kappa = 3.73205 > P = 3.0
+      on 4001 grid points q in [1, p/(p-1)]: inequality of the abstract <=> q <= q_inf(p): True
+p=6   h(kappa) = -6.68e-52 ; h(1/kappa) = -1.71e-49 ; 1/kappa = 6.8541 > P = 5.0
+      on 4001 grid points q in [1, p/(p-1)]: inequality of the abstract <=> q <= q_inf(p): True
+p=10  h(kappa) = -4.01e-51 ; h(1/kappa) = -1.2e-48 ; 1/kappa = 13.6446 > P = 9.0
+      on 4001 grid points q in [1, p/(p-1)]: inequality of the abstract <=> q <= q_inf(p): True
+
+Numbers derived from q_inf and the certified bounds
+p=3: q_inf = 1.4354205, gap to the pairwise curve = 4.305 percent
+p=4: q_inf = 1.2679492, gap to the pairwise curve = 4.904 percent
+p=5: q_inf = 1.1901246, gap to the pairwise curve = 4.79 percent
+p=6: q_inf = 1.145898, gap to the pairwise curve = 4.508 percent
+p=8: q_inf = 1.0981922, gap to the pairwise curve = 3.908 percent
+q_inf(4) = 1.267949192 (rounded down 1.2679) ; q_inf(6) = 1.145898034 (rounded down 1.1458)
+q_inf(p) = 0.99 p/(p-1) at p = 44.9087
+p=3.7564: p/(p-1) = 1.362792 ; 0.99 p/(p-1) = 1.3491641 ; q_inf = 1.2965066
+p=5.926: p/(p-1) = 1.2030045 ; 0.99 p/(p-1) = 1.1909744 ; q_inf = 1.1484953
+p=100: p/(p-1) = 1.010101 ; 0.99 p/(p-1) = 1.0 ; q_inf = 1.0053202
+four goods, p=3: bracket width 0.0001073 ; gap to pairwise at the lower bound 0.28 percent, at the upper bound 0.27285 percent ; q_inf gap 4.305 percent
+four goods, p=6: bracket width 1.02e-5 ; gap to pairwise at the lower bound 0.71 percent, at the upper bound 0.70915 percent ; q_inf gap 4.508 percent
+1.1914903/1.2 = 0.99290858 ; 1 - 1.191/1.1914903 = 0.04115 percent
+q_fam(9)/(p/(p-1)) = 0.99225365 (q_fam from the companion paper's computation)
+q_fam(10)/(p/(p-1)) = 0.99226295 (q_fam from the companion paper's computation)
+ALL CHECKS PASSED

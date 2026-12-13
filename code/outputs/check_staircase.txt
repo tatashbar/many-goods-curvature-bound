@@ -1,0 +1,63 @@
+ 0 p = 10081/5000  (2.0162) q = 99/50         (1.980000)  staircase True  cover True  cells   2  checked   2  failed 0
+ 1 p = 2541/1250   (2.0328) q = 982109/500000 (1.964218)  staircase True  cover True  cells   2  checked   2  failed 0
+ 2 p = 10249/5000  (2.0498) q = 24357/12500   (1.948560)  staircase True  cover True  cells   3  checked   3  failed 0
+ 3 p = 1292/625    (2.0672) q = 1933037/1000000 (1.933037)  staircase True  cover True  cells   4  checked   4  failed 0
+ 4 p = 417/200     (2.0850) q = 958831/500000 (1.917662)  staircase True  cover True  cells   5  checked   5  failed 0
+ 5 p = 2629/1250   (2.1032) q = 1902443/1000000 (1.902443)  staircase True  cover True  cells   6  checked   6  failed 0
+ 6 p = 10609/5000  (2.1218) q = 188739/100000 (1.887390)  staircase True  cover True  cells   7  checked   7  failed 0
+ 7 p = 1338/625    (2.1408) q = 1872511/1000000 (1.872511)  staircase True  cover True  cells   8  checked   8  failed 0
+ 8 p = 10801/5000  (2.1602) q = 1857813/1000000 (1.857813)  staircase True  cover True  cells  13  checked  13  failed 0
+ 9 p = 21801/10000 (2.1801) q = 921651/500000 (1.843302)  staircase True  cover True  cells  13  checked  13  failed 0
+10 p = 5501/2500   (2.2004) q = 114307/62500  (1.828912)  staircase True  cover True  cells  13  checked  13  failed 0
+11 p = 22211/10000 (2.2211) q = 907363/500000 (1.814726)  staircase True  cover True  cells  17  checked  17  failed 0
+12 p = 22423/10000 (2.2423) q = 360149/200000 (1.800745)  staircase True  cover True  cells  17  checked  17  failed 0
+13 p = 22639/10000 (2.2639) q = 1786909/1000000 (1.786909)  staircase True  cover True  cells  17  checked  17  failed 0
+14 p = 22859/10000 (2.2859) q = 177329/100000 (1.773290)  staircase True  cover True  cells  17  checked  17  failed 0
+15 p = 5771/2500   (2.3084) q = 1759889/1000000 (1.759889)  staircase True  cover True  cells  17  checked  17  failed 0
+16 p = 11657/5000  (2.3314) q = 34933/20000   (1.746650)  staircase True  cover True  cells  32  checked  32  failed 0
+17 p = 5887/2500   (2.3548) q = 1733579/1000000 (1.733579)  staircase True  cover True  cells  32  checked  32  failed 0
+18 p = 23787/10000 (2.3787) q = 53773/31250   (1.720736)  staircase True  cover True  cells  32  checked  32  failed 0
+19 p = 24031/10000 (2.4031) q = 427017/250000 (1.708068)  staircase True  cover True  cells  32  checked  32  failed 0
+20 p = 607/250     (2.4280) q = 1695581/1000000 (1.695581)  staircase True  cover True  cells  32  checked  32  failed 0
+21 p = 12267/5000  (2.4534) q = 841639/500000 (1.683278)  staircase True  cover True  cells  33  checked  33  failed 0
+22 p = 24793/10000 (2.4793) q = 835581/500000 (1.671162)  staircase True  cover True  cells  33  checked  33  failed 0
+23 p = 12529/5000  (2.5058) q = 414809/250000 (1.659236)  staircase True  cover True  cells  33  checked  33  failed 0
+24 p = 25327/10000 (2.5327) q = 823729/500000 (1.647458)  staircase True  cover True  cells  35  checked  35  failed 0
+25 p = 64/25       (2.5600) q = 1635919/1000000 (1.635919)  staircase True  cover True  cells  36  checked  36  failed 0
+26 p = 12939/5000  (2.5878) q = 203077/125000 (1.624616)  staircase True  cover True  cells  37  checked  37  failed 0
+27 p = 327/125     (2.6160) q = 322701/200000 (1.613505)  staircase True  cover True  cells  37  checked  37  failed 0
+28 p = 26447/10000 (2.6447) q = 25041/15625   (1.602624)  staircase True  cover True  cells  38  checked  38  failed 0
+29 p = 13369/5000  (2.6738) q = 795967/500000 (1.591934)  staircase True  cover True  cells  38  checked  38  failed 0
+30 p = 27033/10000 (2.7033) q = 1581469/1000000 (1.581469)  staircase True  cover True  cells  38  checked  38  failed 0
+31 p = 27333/10000 (2.7333) q = 62849/40000   (1.571225)  staircase True  cover True  cells  39  checked  39  failed 0
+32 p = 27637/10000 (2.7637) q = 312233/200000 (1.561165)  staircase True  cover True  cells  39  checked  39  failed 0
+33 p = 13973/5000  (2.7946) q = 38783/25000   (1.551320)  staircase True  cover True  cells  39  checked  39  failed 0
+34 p = 28259/10000 (2.8259) q = 308331/200000 (1.541655)  staircase True  cover True  cells  41  checked  41  failed 0
+35 p = 1786/625    (2.8576) q = 1532199/1000000 (1.532199)  staircase True  cover True  cells  52  checked  52  failed 0
+36 p = 14449/5000  (2.8898) q = 761473/500000 (1.522946)  staircase True  cover True  cells  52  checked  52  failed 0
+37 p = 3653/1250   (2.9224) q = 302773/200000 (1.513865)  staircase True  cover True  cells  53  checked  53  failed 0
+38 p = 14777/5000  (2.9554) q = 752491/500000 (1.504982)  staircase True  cover True  cells  53  checked  53  failed 0
+39 p = 1868/625    (2.9888) q = 1496291/1000000 (1.496291)  staircase True  cover True  cells  54  checked  54  failed 0
+40 p = 30227/10000 (3.0227) q = 371947/250000 (1.487788)  staircase True  cover True  cells  55  checked  55  failed 0
+41 p = 30571/10000 (3.0571) q = 295889/200000 (1.479445)  staircase True  cover True  cells  61  checked  61  failed 0
+42 p = 773/250     (3.0920) q = 1471261/1000000 (1.471261)  staircase True  cover True  cells  66  checked  66  failed 0
+43 p = 15637/5000  (3.1274) q = 22863/15625   (1.463232)  staircase True  cover True  cells  66  checked  66  failed 0
+44 p = 31633/10000 (3.1633) q = 1455357/1000000 (1.455357)  staircase True  cover True  cells  67  checked  67  failed 0
+45 p = 31997/10000 (3.1997) q = 289527/200000 (1.447635)  staircase True  cover True  cells  68  checked  68  failed 0
+46 p = 6473/2000   (3.2365) q = 720031/500000 (1.440062)  staircase True  cover True  cells  75  checked  75  failed 0
+47 p = 16369/5000  (3.2738) q = 89541/62500   (1.432656)  staircase True  cover True  cells  76  checked  76  failed 0
+48 p = 8279/2500   (3.3116) q = 285079/200000 (1.425395)  staircase True  cover True  cells  76  checked  76  failed 0
+49 p = 33499/10000 (3.3499) q = 56731/40000   (1.418275)  staircase True  cover True  cells  78  checked  78  failed 0
+50 p = 16943/5000  (3.3886) q = 282259/200000 (1.411295)  staircase True  cover True  cells  78  checked  78  failed 0
+51 p = 17139/5000  (3.4278) q = 1404469/1000000 (1.404469)  staircase True  cover True  cells  80  checked  80  failed 0
+52 p = 17337/5000  (3.4674) q = 1397777/1000000 (1.397777)  staircase True  cover True  cells  84  checked  84  failed 0
+53 p = 1403/400    (3.5075) q = 1391233/1000000 (1.391233)  staircase True  cover True  cells  84  checked  84  failed 0
+54 p = 887/250     (3.5480) q = 86551/62500   (1.384816)  staircase True  cover True  cells  84  checked  84  failed 0
+55 p = 35889/10000 (3.5889) q = 1378541/1000000 (1.378541)  staircase True  cover True  cells  89  checked  89  failed 0
+56 p = 18151/5000  (3.6302) q = 686201/500000 (1.372402)  staircase True  cover True  cells  96  checked  96  failed 0
+57 p = 36719/10000 (3.6719) q = 683199/500000 (1.366398)  staircase True  cover True  cells  98  checked  98  failed 0
+58 p = 1857/500    (3.7140) q = 1360523/1000000 (1.360523)  staircase True  cover True  cells 102  checked 102  failed 0
+59 p = 9391/2500   (3.7564) q = 169347/125000 (1.354776)  staircase True  cover True  cells 103  checked 103  failed 0
+points: 60 ; last p = 9391/2500 = 3.7564 ; total cells: 2687 ; cells checked: 2687 ; failures: 0
+covers 2 < R_s <= 9391/2500 with R_h <= 0.99 R_s/(R_s - 1)
+ALL CHECKS PASSED [5928 s]

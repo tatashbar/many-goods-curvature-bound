@@ -1,0 +1,34 @@
+=== example_19goods_p6_q1156.json: 19 goods, 37 agents, bounds p = 6 on good 0, q = 289/250 = 1.156 on the others, eps = 1/10000000000
+  masses, shares and RRAs positive: True ; shares sum to 1: True ; every RRA within its bound: True ; every good owned: True
+  smallest share: 1.000e-20 ; smallest RRA: 1.000e-20
+  sum_i T_i = 0 exactly: True ; row sums of K zero: True ; column sums zero: True
+  det K-hat, numeraire  0: -6.513207e-02 (negative: True)
+  det K-hat, numeraire  1: -6.513207e-02 (negative: True)
+  det K-hat, numeraire 18: -6.513207e-02 (negative: True)
+  RRAs on goods != 0 times (1 - 10^-6), expenditures fixed: markets clear: True ; largest RRA on goods != 0: 1.155998844 (below 289/250: True) ; det K-hat = -5.193388e-02 (negative: True)
+  all checks passed: True  [97 s]
+=== example_23goods_p3_q1475.json: 23 goods, 45 agents, bounds p = 3 on good 0, q = 59/40 = 1.475 on the others, eps = 1/10000000
+  masses, shares and RRAs positive: True ; shares sum to 1: True ; every RRA within its bound: True ; every good owned: True
+  smallest share: 1.000e-14 ; smallest RRA: 1.000e-14
+  sum_i T_i = 0 exactly: True ; row sums of K zero: True ; column sums zero: True
+  det K-hat, numeraire  0: -4.719086e-02 (negative: True)
+  det K-hat, numeraire  1: -4.719086e-02 (negative: True)
+  det K-hat, numeraire 22: -4.719086e-02 (negative: True)
+  all checks passed: True  [200 s]
+=== example_17goods_p4_q13.json: 17 goods, 33 agents, bounds p = 4 on good 0, q = 13/10 = 1.3 on the others, eps = 1/10000000
+  masses, shares and RRAs positive: True ; shares sum to 1: True ; every RRA within its bound: True ; every good owned: True
+  smallest share: 1.000e-14 ; smallest RRA: 1.000e-14
+  sum_i T_i = 0 exactly: True ; row sums of K zero: True ; column sums zero: True
+  det K-hat, numeraire  0: -2.607213e-04 (negative: True)
+  det K-hat, numeraire  1: -2.607213e-04 (negative: True)
+  det K-hat, numeraire 16: -2.607213e-04 (negative: True)
+  all checks passed: True  [26 s]
+=== example_20goods_p10_q1085.json: 20 goods, 39 agents, bounds p = 10 on good 0, q = 217/200 = 1.085 on the others, eps = 1/10000000
+  masses, shares and RRAs positive: True ; shares sum to 1: True ; every RRA within its bound: True ; every good owned: True
+  smallest share: 1.000e-14 ; smallest RRA: 1.000e-14
+  sum_i T_i = 0 exactly: True ; row sums of K zero: True ; column sums zero: True
+  det K-hat, numeraire  0: -2.305270e+09 (negative: True)
+  det K-hat, numeraire  1: -2.305270e+09 (negative: True)
+  det K-hat, numeraire 19: -2.305270e+09 (negative: True)
+  all checks passed: True  [80 s]
+ALL CHECKS PASSED

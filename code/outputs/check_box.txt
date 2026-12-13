@@ -1,0 +1,3 @@
+box R = (6, 1191/1000, 1191/1000, 1191/1000): cells 176, cover True, failed 0
+box R = (6, 297/250, 297/250, 297/250): cells 62, cover True, failed 0
+ALL CHECKS PASSED [477 s]

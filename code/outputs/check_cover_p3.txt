@@ -1,0 +1,14 @@
+p = 3, q = 7479/5000 = 1.4958
+normal-form tree: 4954 certified, 4 excluded, 0 failed; partition OK
+chart C1 rho_max = 1/32: 2 cells, 0 failed; partition OK
+chart C2 rho_max = 1/32: 134 cells, 0 failed; partition OK
+chart C3 rho_max = 1/16: 68 cells, 0 failed; partition OK
+chart C4 rho_max = 1/32: 236 cells, 0 failed; partition OK
+uncertified normal-form leaves: 4, inside a chart image: 4, missing 0
+exact cell checks: 5394 cells, failures 0  [5418 s]
+  small margin t = 3.691e-08  nf D2  cell centroid (0.8073, 0.763)
+  small margin t = 3.835e-08  nf D2  cell centroid (0.8099, 0.7682)
+  small margin t = 1.299e-07  nf D2  cell centroid (0.8151, 0.7474)
+  small margin t = 1.299e-07  nf D2  cell centroid (0.8177, 0.7526)
+  small margin t = 1.203e-06  nf D2  cell centroid (0.6979, 0.6146)
+ALL CHECKS PASSED for p3 [5418 s]

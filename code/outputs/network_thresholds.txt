@@ -1,0 +1,14 @@
+p = 6, q_inf = 1.145898, pairwise bound = 1.2
+goods at 0, +-0.50^j (j < 8),  17 goods: network threshold 1.16106
+goods at 0, +-0.50^j (j < 11),  23 goods: network threshold 1.16009
+goods at 0, +-0.50^j (j < 15),  31 goods: network threshold 1.16001
+goods at 0, +-0.50^j (j < 19),  39 goods: network threshold 1.15999
+goods at 0, +-0.70^j (j < 19),  39 goods: network threshold 1.15313
+goods at 0, +-0.80^j (j < 63), 127 goods: network threshold 1.15024
+optimal network on 127 goods (ratio 0.80) at q = 1.151, margin t = 3.201e-07; shares of the flow:
+  same side of s, outward      0.8470
+  into good s                  0.0698
+  out of good s                0.0698
+  across s                     0.0134
+  flow across s by ratio |sender|/|receiver| (largest three): [(0.0092, 0.0124), (0.0115, 0.001), (0.018, 0.0)]
+  (t*)^P at p = 6: 0.00813

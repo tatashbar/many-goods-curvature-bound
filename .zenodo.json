@@ -1,0 +1,65 @@
+{
+  "title": "Uniqueness of Equilibrium with Many Goods and One Highly Curved Good: An Explicit Curvature Bound from Bregman Divergences",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-13",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In a pure-exchange economy with additively separable utilities, suppose that the relative risk aversion (RRA) of every component for one good is at most p &gt; 2, and for every other good at most q. With two or three goods, every economy has a unique equilibrium exactly when 1/p + 1/q &ge; 1, but with four or more goods this pairwise condition is no longer sufficient. We give a bound that works for every number of goods and agents: if 1/p + 1/q &minus; 1 &ge; (1/q &minus; 1/p)(q &minus; 1)<sup>p/(p&minus;2)</sup>, with 1 &le; q &le; p/(p &minus; 1), then every equilibrium is regular with index +1, so the equilibrium is unique (at p = 2 the bound is q &le; 2). Equivalently, q &le; 1 + e<sup>&minus;(p&minus;2)v</sup>, where v is the unique positive solution of cosh((p &minus; 1)v) = (p &minus; 1) cosh v; for example q &le; 3 &minus; &radic;3 &asymp; 1.268 when p = 4 and q &le; (9 &minus; 3&radic;5)/2 &asymp; 1.146 when p = 6. The bound joins the two known endpoints, the uniform bound 2 (at p = 2) and one unrestricted good with all others at RRA at most 1 (as p &rarr; &infin;); it lies inside the pairwise frontier (at p = 6 it is 4.5 percent below 6/5), and in the limit it allows half of the pairwise excess curvature. The proof is a direction-dependent certificate for the Jacobian built from a convex potential: the weighting is the gradient of &Phi;(x) = |x|<sup>p&prime;</sup>/p&prime; with p&prime; = p/(p &minus; 1), and the argument reduces to one inequality between the two Bregman divergences D<sub>&Phi;</sub>(a,b) and D<sub>&Phi;</sub>(b,a), whose best constant is the symmetry coefficient of &Phi; known from optimization (Bauschke, Bolte and Teboulle, 2017; Nilsson and Giselsson, 2025). The bound is also sharp in the limit: for every larger q, some economy with finitely many goods and these bounds has at least three equilibria, so the largest common bound that guarantees uniqueness with n goods is nonincreasing in n and converges to the bound. The sharpness proof is a duality argument. Sign-reversing configurations are built from two kinds of extreme agents; the dual of that linear system is a discrete Bregman certificate; and a compactness and scaling-fixed-point argument shows that with unlimited goods every certificate yields a power certificate, whose exponent the special good bounds by p&prime;. Examples checked in exact rational arithmetic, such as 19 goods with bounds (6, 1.156, &hellip;, 1.156), illustrate how fast the frontier falls. Three appendices treat four goods; computer-assisted proofs in exact rational arithmetic give lower bounds on the four-good frontier at p = 3 and p = 6 that, with the companion paper's upper bounds, determine it there to within 1.1&times;10<sup>&minus;4</sup> and 1.1&times;10<sup>&minus;5</sup>.</p><p>The Python programs, the exact data of the examples and the certificate files (JSON) and the saved outputs are at https://github.com/tatashbar/many-goods-curvature-bound, in the folder code/, whose README gives the command, run time and requirements of each program. They check the identities of the proofs symbolically, compute the constant kappa(p) and the bound q<sub>&infin;</sub>(p) in high precision, check the examples of Section 5 and Appendix A in exact rational arithmetic, check the cell certificates of Appendices B and C in exact rational arithmetic, and compute the floating-point thresholds quoted in Section 6 and Appendix A. The proofs establish the results; the programs check the computed statements.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of Claude Fable 5.2 (Anthropic) inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the theorems, the certificates, the examples and the first version of the text and programs were obtained with Claude Fable 5.2; separate checks, also made with Claude Fable 5.2, went through the proofs, reran the programs, recomputed the exact data, searched for earlier work and led to corrections (corrected credits to earlier work, including the identification of the constant kappa(p) as a known symmetry coefficient and the logarithmic-norm reading of the certificate; corrected cross-references to the companion paper; proofs that the frontier equation has a single relevant root, of the shape of the bound and of the convergence of the uniqueness frontier; claims and numbers in the appendices cut back to what the exact examples and saved outputs show, with the companion paper's upper bounds credited to it; and the exact data of the examples as JSON files with programs that check them). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to separate AI-assisted checks of the arguments, with corrections where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: text, data and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "uniqueness of equilibrium",
+    "relative risk aversion",
+    "separable utility",
+    "Bregman divergence",
+    "symmetry coefficient",
+    "logarithmic norm",
+    "many goods",
+    "exchange economy",
+    "general equilibrium"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25142996",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2019.03.014",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/11590156_41",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10543-006-0069-9",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s40505-016-0102-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2504.18296",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2605.02817",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "version": "v1.0"
+}

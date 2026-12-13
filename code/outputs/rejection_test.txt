@@ -1,0 +1,4 @@
+p = 3, chart C4, 16 sampled cells: failures at q = 7479/5000: 0 ; at q = 3/2: 16
+p = 6, 40 sampled cells: failures at q = 29787/25000: 0 ; at q = 6/5: 40
+p = 6, all 1118 cells at q = 1.1914903: failures 471 (some must fail)
+CONTROLS BEHAVE AS EXPECTED [3826 s]
