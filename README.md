@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 13 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25167256 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25167257 .
+
 ## What this is
 
 A text in general equilibrium theory (`paper/many_goods_uniqueness.pdf`, with its LaTeX source
