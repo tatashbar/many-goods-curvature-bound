@@ -109,8 +109,8 @@ his own AI modeling tool, Economic Modeling Studio ("The Studio"),
 https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The
 author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of
 verification. Under that direction the theorems, the certificates, the examples and the first version of the text
-and programs were obtained with Claude Fable 5.2; separate checks, also made with Claude Fable 5.2, went through the
-proofs, reran the programs, recomputed the exact data, searched for earlier work and led to corrections (corrected
+and programs were obtained with Claude Fable 5.2; separate checks, also made with Claude Fable 5.2, covered the
+proofs, the programs, the exact data and the credits to earlier work, and led to corrections (corrected
 credits to earlier work, including the identification of the constant kappa(p) as a known symmetry coefficient and
 the logarithmic-norm reading of the certificate; corrected cross-references to the companion paper; proofs that the
 frontier equation has a single relevant root, of the shape of the bound and of the convergence of the uniqueness
