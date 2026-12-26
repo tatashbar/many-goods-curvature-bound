@@ -116,9 +116,7 @@ the logarithmic-norm reading of the certificate; corrected cross-references to t
 frontier equation has a single relevant root, of the shape of the bound and of the convergence of the uniqueness
 frontier; claims and numbers in the appendices cut back to what the exact examples and saved outputs show, with the
 companion paper's upper bounds credited to it; and the exact data of the examples as JSON files with programs that
-check them). The author has read the statements of the results and followed the overall structure of the proofs, but
-has not checked every argument line by line. The line-by-line verification was delegated to separate AI-assisted
-checks of the arguments, with corrections where needed. The author is responsible for the content and for any
+check them). The author is responsible for the content and for any
 errors. The results have not yet been peer reviewed. See the section of that name in the paper.
 
 ## Licence
